@@ -100,6 +100,11 @@ svg { display: block; }
   transform-origin: left;
 }
 .sec-lead { color: var(--muted); font-size: clamp(.92rem, 1.5vw, 1.03rem); max-width: 800px; line-height: 1.95; text-wrap: pretty; text-wrap: balance; overflow-wrap: anywhere; }
+.lead-sentence { display: block; text-wrap: pretty; }
+.keep-phrase { display: inline-block; max-inline-size: 100%; white-space: nowrap; }
+@supports (word-break: auto-phrase) {
+  .sec-lead, .hero-desc p, .about-title, .feat-title, .fj-event-name { word-break: auto-phrase; }
+}
 .cdiv { height: clamp(20px, 3vw, 42px); overflow: hidden; background: var(--from); color: var(--to); }
 .cdiv svg { width: 100%; height: 100%; fill: currentColor; }
 .card-grid { display: grid; gap: clamp(12px, 2.2vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -577,6 +582,7 @@ body.drawer-open { overflow: hidden; }
   .ig-preview-head { flex-wrap: wrap; }
   .ig-live-badge { margin-left: 0; }
   .hero-sub { font-size: .78rem; }
+  .keep-phrase { white-space: normal; }
   .stat-card { padding-inline: 7px; }
   .stat-num { font-size: clamp(1.75rem, 8.8vw, 2rem); }
 }
@@ -1036,7 +1042,7 @@ body.drawer-open { overflow: hidden; }
   <section class="section section--mint" id="sns" aria-labelledby="sns-title"><div class="inner">
     <header class="section-head">
       <p class="sec-label reveal">SNS &amp; CONTACT</p>
-      <h2 class="sec-title reveal" id="sns-title">SNS・<span>お問い合わせ</span></h2><p class="sec-lead reveal">活動の様子やイベントの最新情報は公式Instagramで発信しています。お問い合わせもDMからお気軽にどうぞ。</p>
+      <h2 class="sec-title reveal" id="sns-title">SNS・<span>お問い合わせ</span></h2><p class="sec-lead reveal"><span class="lead-sentence">活動の様子やイベントの最新情報は<span class="keep-phrase">公式Instagramで発信しています。</span></span><span class="lead-sentence">お問い合わせもDMからお気軽にどうぞ。</span></p>
     </header>
     <div class="ig-live-panel reveal" id="instagramPreview">
       <div class="ig-preview-head">
@@ -1534,7 +1540,7 @@ body.drawer-open { overflow: hidden; }
     const template = $('#igEmbedTemplate');
     const placeholder = $('#igEmbedPlaceholder');
     const status = $('#igEmbedStatus');
-    let started = false, done = false, timer = 0, mutations = null;
+    let started = false, done = false, timer = 0, mutations = null, frameResize = null;
     const watchedFrames = new WeakSet();
 
     function finish(ready, message) {
@@ -1542,6 +1548,7 @@ body.drawer-open { overflow: hidden; }
       done = true;
       clearTimeout(timer);
       if (mutations) mutations.disconnect();
+      if (frameResize) frameResize.disconnect();
       shell.classList.remove('loading');
       shell.setAttribute('aria-busy', 'false');
       host.hidden = !ready;
@@ -1555,13 +1562,26 @@ body.drawer-open { overflow: hidden; }
       }
     }
 
+    // Instagram may report load before its embed has finished sizing.
+    // Keep the useful placeholder up until the iframe has a readable height.
+    function waitForReadableFrame(frame) {
+      if (done) return;
+      const hasSize = () => frame.getBoundingClientRect().height >= 240;
+      if (hasSize() || !('ResizeObserver' in window)) { finish(true); return; }
+      if (frameResize) frameResize.disconnect();
+      frameResize = new ResizeObserver(() => {
+        if (hasSize()) finish(true);
+      });
+      frameResize.observe(frame);
+    }
+
     function watchFrames() {
       if (done) return;
       $$('iframe', host).forEach(frame => {
         if (watchedFrames.has(frame)) return;
         watchedFrames.add(frame);
         if (!frame.title) frame.title = 'FIJIの公式Instagramプロフィール';
-        frame.addEventListener('load', () => finish(true), {once: true});
+        frame.addEventListener('load', () => waitForReadableFrame(frame), {once: true});
         frame.addEventListener('error', () => finish(false), {once: true});
       });
     }
