@@ -445,7 +445,11 @@ body.drawer-open { overflow: hidden; }
 .ig-load-meter::after { content: ""; display: block; height: 100%; width: 40%; background: var(--green); border-radius: inherit; animation: loading-meter 1.15s ease-in-out infinite alternate; }
 @keyframes loading-meter { from { transform: translateX(0); } to { transform: translateX(150%); } }
 .ig-embed-host { width: 100%; min-width: 0; overflow: hidden; }
-.ig-embed-shell.loading .ig-embed-host { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.ig-embed-shell.loading .ig-embed-host { position: relative; pointer-events: none; }
+.ig-embed-shell.loading .ig-embed-placeholder {
+  position: absolute; inset: 0; z-index: 1; justify-content: center;
+  background: radial-gradient(circle at 50% 20%, #edf8f1, transparent 57%), white;
+}
 .ig-embed-host .instagram-media, .ig-embed-host iframe { display: block; width: 100% !important; min-width: 0 !important; max-width: 100% !important; margin: 0 auto !important; border: 0 !important; box-shadow: none !important; }
 .ig-embed-foot { display: flex; justify-content: center; gap: 6px; padding: 12px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; text-align: center; flex-wrap: wrap; align-items: center; line-height: 1.6; }
 .ig-embed-foot a { color: var(--green-deep); font-weight: 700; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
@@ -1540,13 +1544,14 @@ body.drawer-open { overflow: hidden; }
     const template = $('#igEmbedTemplate');
     const placeholder = $('#igEmbedPlaceholder');
     const status = $('#igEmbedStatus');
-    let started = false, done = false, timer = 0, mutations = null, frameResize = null;
+    let started = false, done = false, timer = 0, sizeTimer = 0, mutations = null, frameResize = null;
     const watchedFrames = new WeakSet();
 
     function finish(ready, message) {
       if (done) return;
       done = true;
       clearTimeout(timer);
+      clearTimeout(sizeTimer);
       if (mutations) mutations.disconnect();
       if (frameResize) frameResize.disconnect();
       shell.classList.remove('loading');
@@ -1554,6 +1559,7 @@ body.drawer-open { overflow: hidden; }
       host.hidden = !ready;
       host.setAttribute('aria-hidden', String(!ready));
       if (ready) {
+        host.removeAttribute('inert');
         if (placeholder.contains(document.activeElement)) $('.ig-embed-foot a', shell).focus({preventScroll: true});
         placeholder.hidden = true;
       } else {
@@ -1573,6 +1579,9 @@ body.drawer-open { overflow: hidden; }
         if (hasSize()) finish(true);
       });
       frameResize.observe(frame);
+      // Some embeds wait for an unobstructed frame before sending their final
+      // dimensions. Resume the original visible-frame behaviour if necessary.
+      sizeTimer = setTimeout(() => finish(true), 2000);
     }
 
     function watchFrames() {
@@ -1605,6 +1614,7 @@ body.drawer-open { overflow: hidden; }
       shell.setAttribute('aria-busy', 'true');
       status.textContent = 'Instagramプレビューを読み込んでいます。';
       host.hidden = false;
+      host.setAttribute('inert', '');
       host.appendChild(template.content.cloneNode(true));
       mutations = new MutationObserver(watchFrames);
       mutations.observe(host, {childList: true, subtree: true});
