@@ -1,1540 +1,1077 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FIJI | 國學院大學 公認テニスサークル</title>
-  <meta name="description" content="國學院大學で唯一、硬式・軟式の両方を楽しめる公認テニスサークルFIJI。活動内容、年間イベント、メンバーの声を紹介します。">
-  <meta property="og:title" content="FIJI | 國學院大學 公認テニスサークル">
-  <meta property="og:description" content="テニスも、イベントも、日常も。國學院大學 公認テニスサークルFIJIの公式サイトです。">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ja_JP">
-  <meta name="theme-color" content="#11683b">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311683b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23f5c842'/%3E%3Cpath d='M14 20c17 5 17 19 0 24M50 20c-17 5-17 19 0 24' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
-  <style>
-/* FIJI — colour, type and spacing */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIJI | 國學院大學 公認テニスサークル</title>
+<meta name="description" content="國學院大學で唯一、硬式・軟式の両方を楽しめる公認テニスサークルFIJI。活動内容、年間イベント、メンバーの声を紹介します。">
+<meta property="og:title" content="FIJI | 國學院大學 公認テニスサークル">
+<meta property="og:description" content="テニスも、イベントも、日常も。國學院大學 公認テニスサークルFIJIの公式サイトです。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1aab57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow-x: hidden; max-width: 100vw; }
+html { scroll-behavior: smooth; font-size: 16px; }
 :root {
-  --green: #239c56;
-  --green-deep: #11683b;
-  --green-dark: #105333;
-  --green-bright: #2ecc71;
-  --lime: #f5c842;
-  --mint: #dff4e8;
-  --pale: #edf8f1;
-  --paper: #f8fcf9;
-  --white: #fff;
-  --ink: #15352a;
-  --muted: #436356;
-  --line: #cce4d4;
-  --body-font: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
-  --display-font: "Fredoka", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
-  --gutter: clamp(16px, 4.5vw, 64px);
-  --content: 1160px;
-  --space: clamp(48px, 7.4vw, 96px);
-  --radius: 22px;
-  --header-h: 70px;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --shadow: 0 4px 16px rgba(21, 65, 39, .045), 0 1px 3px rgba(21, 65, 39, .045);
-  --shadow-hover: 0 16px 36px rgba(17, 104, 59, .12);
+--g: #2ecc71; --gd: #1aab57; --gl: #d4f5e3; --gp: #f0faf5;
+--y: #f5c842; --yl: #fff8dc; --off: #f7fcf9; --txt: #162820;
+--sub: #3d6b52; --bdr: #bee8d0;
+--sh: 0 28px 72px rgba(26,171,87,0.18),0 6px 20px rgba(0,0,0,0.07);
 }
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
-  scrollbar-color: #85bb97 var(--paper);
+body { background: var(--off); color: var(--txt); font-family: 'Noto Sans JP', sans-serif; }
+@font-face { font-family: 'Checkpoint'; src: url('CP_Font.otf') format('opentype'); font-display: swap; }
+.cdiv { height: 60px; margin-top: -2px; overflow: hidden; position: relative; }
+.cdiv svg { position: absolute; bottom: 0; width: 100%; height: 100%; }
+.cdiv-a { background: var(--gp); }
+.cdiv-b { background: var(--off); }
+.cdiv-c, .cdiv-d { background: linear-gradient(135deg, var(--gd), #23c165); }
+.sec-label { display: inline-block; background: var(--gl); color: var(--gd); font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; text-transform: uppercase; white-space: nowrap; }
+.sec-title { font-family: 'Fredoka One', cursive; font-size: clamp(32px, 8vw, 70px); color: var(--txt); line-height: 1.1; margin-bottom: 16px; padding-bottom: 12px; position: relative; }
+.sec-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 48px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--gd), var(--y)); }
+.sec-title span { color: var(--gd); }
+.sec-lead { font-size: 0.95rem; color: var(--sub); line-height: 1.8; max-width: 800px; margin-bottom: 32px; font-weight: 400; }
+.section, .stats-bg, .features-bg, .voices-bg, .events-bg, .recruit-bg, .faq-bg, .sns-bg { padding: 60px 20px; width: 100%; max-width: none; margin: 0; }
+.stats-bg { background: linear-gradient(145deg, var(--gd) 0%, #22c060 100%); position: relative; overflow: hidden; }
+.stats-bg::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 36px 36px; }
+.features-bg, .events-bg, .recruit-bg, .sns-bg { background: var(--gp); }
+.voices-bg, .faq-bg { background: var(--off); }
+.about-grid, .activity-grid, .features-grid, .recruit-grid, .sns-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.countdown-timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; max-width: 600px; margin: 0 auto; }
+.about-card, .feature-card, .recruit-card, .sns-card { background: white; border: 2px solid var(--bdr); border-radius: 20px; padding: 28px 24px; position: relative; overflow: hidden; transition: transform 0.4s, box-shadow 0.4s; }
+.activity-card { background: white; border: 2px solid var(--bdr); border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; position: relative; overflow: hidden; transition: transform 0.4s, box-shadow 0.4s; }
+.voice-card { flex: 0 0 min(300px, 85vw); scroll-snap-align: center; background: white; border: 2px solid var(--bdr); border-radius: 20px; padding: 24px; position: relative; }
+.stat-card { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 16px 6px; text-align: center; backdrop-filter: blur(8px); transform: translateZ(0); }
+.about-card::before, .feature-card::before, .recruit-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--g), var(--gl)); border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+.activity-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g), var(--gl)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+@media(hover: hover) {
+.about-card:hover, .feature-card:hover, .activity-card:hover, .recruit-card:hover, .sns-card:hover, .voice-card:hover, .stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--sh); }
+.about-card:hover::before, .feature-card:hover::before, .recruit-card:hover::before { transform: scaleX(1); }
+.activity-card:hover::after { transform: scaleX(1); }
 }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body-font); font-size: 16px; line-height: 1.85; }
-h1, h2, h3, p, ul, ol, blockquote, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { line-height: 1.4; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; }
-a { color: inherit; }
-button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible, #main:focus-visible {
-  outline: 3px solid #a05b00;
-  outline-offset: 4px;
-}
-::selection { background: #f5df8b; color: var(--green-dark); }
-svg { display: block; }
-.icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.inner { width: 100%; max-width: var(--content); margin-inline: auto; min-width: 0; }
-.section { padding: var(--space) var(--gutter); }
-.section--mint { background: var(--pale); }
-.section-head { margin-bottom: clamp(28px, 4vw, 46px); }
-.sec-label {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--green-deep); background: var(--mint); padding: 6px 13px;
-  border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .15em; line-height: 1.5;
-}
-.sec-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-.sec-title {
-  font-size: clamp(29px, 4vw, 53px); font-weight: 900; letter-spacing: -.035em;
-  line-height: 1.35; margin: 14px 0 16px; padding-bottom: 15px; position: relative;
-  overflow-wrap: anywhere; text-wrap: balance;
-}
-.sec-title span { color: var(--green-deep); }
-.sec-title::after {
-  content: ""; width: 56px; height: 4px; border-radius: 4px; position: absolute;
-  left: 0; bottom: 0; background: linear-gradient(90deg, var(--green) 0 72%, var(--lime) 72% 100%);
-  transform-origin: left;
-}
-.sec-lead { color: var(--muted); font-size: clamp(.92rem, 1.5vw, 1.03rem); max-width: 800px; line-height: 1.95; }
-.cdiv { height: clamp(20px, 3vw, 42px); overflow: hidden; background: var(--from); color: var(--to); }
-.cdiv svg { width: 100%; height: 100%; fill: currentColor; }
-.card-grid { display: grid; gap: clamp(12px, 2.2vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.surface {
-  min-width: 0; position: relative; background: var(--white); border: 1px solid var(--line);
-  border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.card-hover { transition: transform .32s var(--ease), border-color .25s, box-shadow .32s; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 46px; padding: 10px 22px; border-radius: 999px; border: 1px solid transparent;
-  background: var(--green-deep); color: var(--white); font-weight: 700; font-size: .91rem;
-  line-height: 1.5; text-decoration: none; cursor: pointer; text-align: center;
-  transition: background-color .2s, transform .3s var(--ease), box-shadow .3s, border-color .2s;
-}
-.btn .icon { width: 18px; height: 18px; transition: transform .3s var(--ease); }
-.btn:active, .icon-btn:active { transform: scale(.96); }
-.btn--light { color: var(--green-deep); background: var(--white); border-color: var(--line); }
-.btn--ig { color: #92215b; background: var(--white); }
-.btn--outline { color: var(--green-deep); background: var(--white); border-color: var(--line); }
-
-/* Header and navigation */
-.skip-link { position: fixed; z-index: 110; left: 12px; top: 10px; transform: translateY(-200%); background: var(--white); padding: 10px 16px; border: 1px solid var(--green); color: var(--green-dark); border-radius: 10px; }
-.skip-link:focus { transform: translateY(0); }
-.site-header {
-  position: sticky; top: 0; z-index: 90; padding: 3px var(--gutter) 0;
-  background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line);
-  transition: box-shadow .25s, background-color .25s;
-}
-@supports (backdrop-filter: blur(14px)) {
-  .site-header { background: rgba(255,255,255,.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-}
-.site-header.scrolled { box-shadow: 0 6px 22px rgba(15, 60, 35, .08); }
-#prog { height: 3px; position: absolute; top: 0; left: 0; right: 0; background: linear-gradient(90deg, var(--green-deep), var(--green-bright) 70%, var(--lime)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 16px; }
-.nav-logo, .footer-logo { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex: none; }
-.brand-word { color: var(--green-deep); font-family: var(--display-font); font-weight: 700; font-size: 2rem; letter-spacing: -.04em; line-height: 1; }
-.brand-dot { width: 10px; height: 10px; border: 1px solid #dfb536; border-radius: 50%; background: var(--lime); flex: none; align-self: flex-end; margin-bottom: 4px; }
-.nav-links { display: flex; align-items: center; gap: clamp(4px, 1vw, 12px); }
-.nav-links a {
-  min-height: 44px; display: flex; align-items: center; position: relative; padding: 8px 10px;
-  border-radius: 10px; text-decoration: none; color: var(--muted); font-size: .84rem; font-weight: 700; white-space: nowrap;
-  transition: color .2s, background-color .2s;
-}
-.nav-links a[aria-current="location"], .drawer-links a[aria-current="location"] { color: var(--green-deep); background: var(--mint); }
-.nav-links a[aria-current="location"]::after {
-  content: ""; position: absolute; height: 2px; background: var(--green); left: 12px; right: 12px; bottom: 4px; border-radius: 5px;
-}
-.icon-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--green-deep); cursor: pointer; padding: 0; transition: transform .3s var(--ease), background-color .2s, border-color .2s; }
-.icon-btn .icon { width: 22px; height: 22px; }
-.hamburger { display: none; }
-.drawer {
-  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 20px clamp(18px,5vw,30px) max(20px, env(safe-area-inset-bottom));
-  width: min(88vw, 370px); max-width: none; height: 100%; max-height: none; background: var(--white);
-  color: var(--ink); border: 0; box-shadow: -16px 0 60px rgba(10, 40, 23, .18); overflow-y: auto; overscroll-behavior: contain;
-}
-.drawer[open] { animation: drawer-in .32s var(--ease); }
-.drawer::backdrop { background: rgba(13, 43, 28, .48); animation: backdrop-in .24s ease-out; }
-.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 17px; border-bottom: 1px solid var(--line); }
-.drawer-links { padding: 12px 0 22px; }
-.drawer-links a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-size: 1rem; font-weight: 700; padding: 13px 12px; min-height: 49px; border-radius: 10px; }
-.drawer-links .icon { color: var(--green); }
-.drawer .btn { width: 100%; }
-body.drawer-open { overflow: hidden; }
-@keyframes drawer-in { from { transform: translateX(101%); } to { transform: translateX(0); } }
-@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-#floatToc {
-  display: none; position: fixed; z-index: 70; top: 50%; right: 12px; transform: translateY(-50%);
-  background: var(--white); border: 1px solid var(--line); border-radius: 24px;
-  padding: 12px 5px; box-shadow: var(--shadow); opacity: 0; visibility: hidden;
-  pointer-events: none; transition: opacity .25s, visibility .25s;
-}
-#floatToc.visible { opacity: 1; visibility: visible; pointer-events: auto; }
-.toc-label { color: var(--muted); font-size: .59rem; letter-spacing: .1em; font-weight: 700; text-align: center; margin-bottom: 4px; }
-.toc-link { position: relative; width: 32px; height: 34px; display: grid; place-items: center; text-decoration: none; border-radius: 12px; }
-.toc-link::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #b8d8c3; transition: transform .25s, background-color .25s; }
-.toc-link[aria-current="location"] { background: var(--mint); }
-.toc-link[aria-current="location"]::before { transform: scale(1.3); background: var(--green-deep); }
-.toc-link span { position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(4px, -50%); background: var(--green-dark); color: white; border-radius: 8px; padding: 5px 10px; white-space: nowrap; font-size: .74rem; opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s; }
-.toc-link:hover span, .toc-link:focus-visible span { opacity: 1; visibility: visible; transform: translate(0, -50%); }
-.fab {
-  position: fixed; z-index: 75; right: max(18px, env(safe-area-inset-right)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
-  opacity: 0; visibility: hidden; transform: translateY(10px); pointer-events: none;
-  box-shadow: 0 8px 28px rgba(16,83,51,.25); transition: opacity .24s, visibility .24s, transform .32s var(--ease), background-color .2s;
-}
-.fab.visible { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
-
-/* Hero: the familiar FIJI wordmark, a tennis court and a moving tennis ball. */
-.hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: max(580px, calc(100vh - var(--header-h)));
-  min-height: max(580px, calc(100svh - var(--header-h)));
-  display: grid; place-items: center; text-align: center;
-  padding: clamp(48px, 7vh, 76px) var(--gutter) 46px;
-  background:
-    radial-gradient(ellipse at 10% 10%, rgba(46,204,113,.17), transparent 43%),
-    radial-gradient(ellipse at 94% 75%, rgba(245,200,66,.12), transparent 42%),
-    linear-gradient(145deg, #e6f7ed, #fbfdfb 54%, #edf8f1);
-}
-.hero-content { position: relative; z-index: 1; width: 100%; min-width: 0; max-width: 760px; }
-.court-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .09; color: var(--green-deep); pointer-events: none; z-index: -2; }
-.court-svg * { vector-effect: non-scaling-stroke; }
-.hero-dots { position: absolute; inset: 0; z-index: -1; opacity: .4; pointer-events: none; background: radial-gradient(circle, #c2e8cd 1px, transparent 1.4px) 0 0 / 30px 30px; mask-image: radial-gradient(ellipse, transparent 30%, #000 85%); -webkit-mask-image: radial-gradient(ellipse, transparent 30%, #000 85%); }
-.hero-orb { position: absolute; z-index: -1; width: min(440px, 72vw); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(46,204,113,.13), transparent 69%); top: -18%; right: -8%; opacity: .8; }
-.hero-orb--yellow { width: min(350px, 60vw); background: radial-gradient(circle, rgba(245,200,66,.15), transparent 68%); top: auto; right: auto; left: -5%; bottom: -10%; }
-.hero.is-inview .hero-orb { animation: breathe 11s ease-in-out infinite alternate; }
-.hero.is-inview .hero-orb--yellow { animation-delay: -5s; }
-@keyframes breathe { to { transform: translate(22px, 12px) scale(1.1); } }
-#heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: var(--green-deep);
-  color: white; padding: 8px 18px; font-size: clamp(.72rem, 1.5vw, .86rem); font-weight: 700;
-  letter-spacing: .08em; line-height: 1.6; margin-bottom: 14px; box-shadow: 0 5px 18px rgba(17,104,59,.15);
-}
-.hero-tag .icon { color: #ffda68; }
-.glitch-wrap { display: inline-flex; position: relative; align-items: center; justify-content: center; margin-block: 0 6px; }
-.glitch {
-  font-family: var(--display-font); font-weight: 700; font-size: clamp(104px, 16vw, 210px);
-  letter-spacing: -.035em; line-height: 1.02; color: var(--green-deep); padding: 0 .04em .045em;
-  text-shadow: 0 10px 34px rgba(17,104,59,.12);
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .glitch { background: linear-gradient(120deg, #11683b 1%, #229e56 65%, #79942b 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
-}
-.hero-ball {
-  position: absolute; right: -.035em; top: .055em; font-size: clamp(104px, 16vw, 210px);
-  width: .15em; aspect-ratio: 1; background: radial-gradient(circle at 32% 24%, #fff0a7, #f5cf43 56%, #d5a52b);
-  border-radius: 50%; border: 1px solid rgba(143,109,0,.2); overflow: hidden; pointer-events: none;
-  box-shadow: 0 5px 16px rgba(139,114,10,.22);
-}
-.hero-ball::before, .hero-ball::after { content: ""; position: absolute; width: 100%; height: 126%; top: -13%; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; }
-.hero-ball::before { left: -72%; } .hero-ball::after { right: -72%; }
-.hero-sub { color: var(--green-dark); font-family: var(--display-font); font-size: clamp(.76rem, 1.75vw, 1.03rem); font-weight: 600; line-height: 1.55; letter-spacing: .12em; margin: 2px auto 22px; }
-.hero-desc { font-size: clamp(.88rem, 1.55vw, 1rem); color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.95; overflow-wrap: anywhere; }
-.hero-desc p { text-wrap: balance; }
-.hero-desc p + p { margin-top: 7px; }
-.hero-desc strong { color: var(--green-dark); font-weight: 700; }
-.hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px auto 0; max-width: 560px; }
-.badge { padding: 7px 14px; background: rgba(255,255,255,.93); border: 1px solid #add7bc; border-radius: 999px; color: var(--green-deep); font-size: .79rem; font-weight: 700; line-height: 1.55; white-space: nowrap; box-shadow: 0 2px 0 rgba(40,145,76,.08); }
-.hero-line-btn { margin-top: 24px; min-height: 52px; padding-inline: 27px; box-shadow: 0 8px 24px rgba(17,104,59,.19); }
-.hero-scroll { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); margin-top: 22px; min-height: 30px; font-size: .63rem; letter-spacing: .15em; font-weight: 700; }
-.scroll-track { width: 14px; height: 22px; border: 1px solid #9dccae; border-radius: 10px; display: grid; justify-items: center; padding-top: 4px; overflow: hidden; }
-.scroll-thumb { width: 3px; height: 7px; background: var(--green); border-radius: 8px; }
-.hero.is-inview .scroll-thumb { animation: scroll-cue 1.7s ease-in-out 3; }
-@keyframes scroll-cue { 0%, 100% { transform: translateY(0); } 70% { transform: translateY(8px); } }
-@keyframes hero-enter { from { opacity: .25; transform: translateY(15px); } to { opacity: 1; transform: none; } }
-@keyframes serve-ball { 0% { opacity: 0; transform: translate(-140%, -180%) rotate(-90deg) scale(.65); } 66% { opacity: 1; transform: translate(9%, 9%) rotate(18deg) scale(1.04); } 100% { opacity: 1; transform: none; } }
-.hero-tag, .glitch-wrap, .hero-sub, .hero-desc, .hero-badges, .hero-actions, .hero-scroll { animation: hero-enter .64s var(--ease) backwards; }
-.glitch-wrap { animation-delay: .075s; }.hero-sub { animation-delay: .14s; }.hero-desc { animation-delay: .20s; }
-.hero-badges { animation-delay: .28s; }.hero-actions { animation-delay: .34s; }.hero-scroll { animation-delay: .42s; }
-.hero-ball { animation: serve-ball .86s .18s var(--ease) backwards; }
-
-/* About and numbers */
-.about-card { padding: clamp(22px, 3vw, 34px); overflow: hidden; }
-.about-num { font-family: var(--display-font); font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--green-deep); display: inline-grid; place-items: center; width: 50px; height: 44px; border-radius: 12px; background: var(--mint); margin-bottom: 16px; transition: background-color .24s, transform .32s var(--ease); }
-.about-title, .feat-title { font-size: clamp(1rem, 1.7vw, 1.15rem); font-weight: 800; margin-bottom: 8px; letter-spacing: -.01em; }
-.about-text, .feat-text, .activity-card p { color: var(--muted); font-size: .94rem; line-height: 1.85; overflow-wrap: anywhere; }
-.stats-bg, .cta-section {
-  color: white; background: radial-gradient(circle at 91% 18%, rgba(46,204,113,.16), transparent 50%), var(--green-dark);
-  position: relative; isolation: isolate; overflow: hidden;
-}
-.stats-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 25px 25px; opacity: .45; pointer-events: none; }
-.stats-bg .sec-label { background: rgba(255,255,255,.14); color: white; }
-.stats-bg .sec-label::before { background: var(--lime); }
-.stats-bg .sec-title { margin-bottom: 0; color: white; }
-.stats-bg .sec-title::after, .cta-section .sec-title::after { background: linear-gradient(90deg, #a4e3b7 72%, var(--lime) 72%); }
-.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(10px, 1.8vw, 18px); }
-.stat-card { border-radius: 20px; border: 1px solid rgba(255,255,255,.23); background: rgba(255,255,255,.095); text-align: center; padding: clamp(18px, 2.6vw, 30px) 9px 20px; min-width: 0; }
-.stat-num { font-family: var(--display-font); font-size: clamp(1.75rem, 4vw, 3.4rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; display: block; }
-.stat-unit { color: var(--lime); font-family: var(--body-font); font-size: .39em; padding-left: .12em; vertical-align: .15em; font-weight: 700; }
-.stat-label { color: #f2fff6; font-weight: 700; font-size: .89rem; margin-top: 10px; line-height: 1.6; }
-.stat-en { color: #cce9d6; font-size: clamp(.57rem, 1vw, .7rem); font-weight: 600; letter-spacing: .06em; line-height: 1.4; margin-top: 3px; }
-.stats-mini-bar { width: min(70%,108px); height: 4px; margin: 15px auto 0; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; }
-.stats-mini-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#c8f2a5,var(--lime)); transform-origin: left; transform: scaleX(var(--fill,1)); }
-.stat-card.counting .stats-mini-fill { animation: stats-fill .9s var(--ease) both; }
-@keyframes stats-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--fill,1)); } }
-
-/* Activity and map */
-.activity-card { display: flex; align-items: flex-start; gap: 17px; padding: clamp(20px, 2.9vw, 30px); }
-.act-icon, .feat-icon { color: var(--green-deep); background: var(--mint); display: grid; place-items: center; border-radius: 15px; width: 52px; height: 52px; flex: none; transition: transform .32s var(--ease), background-color .25s; }
-.act-icon .icon, .feat-icon .icon { width: 25px; height: 25px; }
-.activity-card > div:last-child { min-width: 0; }
-.activity-card h3 { font-weight: 800; color: var(--green-deep); font-size: 1.05rem; margin-bottom: 7px; }
-.activity-card strong { color: var(--ink); font-weight: 700; }
-.map-preview-card { margin-top: clamp(16px, 2.6vw, 28px); overflow: hidden; }
-.map-preview-head, .map-preview-foot { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 15px clamp(14px, 2vw, 22px); }
-.map-preview-head { background: var(--pale); border-bottom: 1px solid var(--line); }
-.map-preview-name { color: var(--green-deep); font-size: .92rem; font-weight: 700; display: flex; gap: 7px; align-items: flex-start; min-width: 0; }
-.map-preview-name .icon { margin-top: .34em; }
-.map-preview-access { margin-left: auto; font-size: .78rem; color: var(--muted); }
-.map-frame-wrap { min-height: 200px; background: var(--mint); }
-.map-iframe { display: block; border: 0; width: 100%; height: clamp(235px, 34vw, 350px); }
-.map-preview-foot { border-top: 1px solid var(--line); justify-content: space-between; }
-.map-address { display: flex; align-items: flex-start; gap: 7px; font-size: .85rem; color: var(--muted); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-.map-address .icon { color: var(--green-deep); margin-top: .3em; }
-
-/* Six features, in the original order */
-.features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.feature-card { padding: clamp(22px, 2.65vw, 32px); overflow: hidden; }
-.feat-bg-num { position: absolute; top: 12px; right: 18px; font: 600 2.45rem/1 var(--display-font); color: #c5e5d1; pointer-events: none; }
-.feat-icon { margin-bottom: 18px; }
-.feat-title, .feat-text { position: relative; }
-.feat-title { line-height: 1.55; }
-
-/* Member voices — native swipe/scroll with enhanced controls */
-.voices-scroll-wrap { position: relative; }
-.voices-hint { display: flex; justify-content: center; align-items: center; gap: 7px; margin-bottom: 13px; color: var(--muted); font-size: .78rem; letter-spacing: .04em; font-weight: 700; }
-.voices-scroll {
-  --slide-width: min(440px, calc(100vw - var(--gutter) * 2 - 40px));
-  display: flex; gap: clamp(12px, 1.7vw, 20px); align-items: stretch; width: 100%;
-  overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x mandatory; scroll-behavior: auto;
-  padding: 6px max(0px, calc((100% - var(--slide-width))/2)) 18px;
-}
-.voices-scroll.is-enhanced { scrollbar-width: none; cursor: grab; }
-.voices-scroll.is-enhanced::-webkit-scrollbar { display: none; }
-.voices-scroll.grabbing { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
-.voice-card {
-  flex: 0 0 var(--slide-width); min-width: 0; scroll-snap-align: center; scroll-snap-stop: normal;
-  padding: clamp(21px, 3vw, 34px); display: flex; flex-direction: column; align-items: stretch; gap: 11px;
-}
-.voice-q { font: 700 3.6rem/.8 Georgia, serif; color: #90c9a6; height: 31px; }
-.voice-text { font-size: .97rem; line-height: 1.95; color: var(--ink); flex: 1; overflow-wrap: anywhere; }
-.voice-author { display: flex; gap: 11px; align-items: center; border-top: 1px solid var(--line); padding-top: 15px; margin-top: 10px; }
-.voice-author > div:last-child { min-width: 0; }
-.v-avatar { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: var(--green-dark); font: 600 1.2rem/1 var(--display-font); }
-.v-avatar--orange { background: #ffead4; color: #914515; }
-.v-avatar--pink { background: #f8e0eb; color: #a1376b; }
-.v-name { font-size: .9rem; font-weight: 800; line-height: 1.5; }
-.v-role { font-size: .76rem; color: var(--muted); margin-top: 3px; line-height: 1.6; overflow-wrap: anywhere; }
-.voices-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.voices-dots { display: flex; align-items: center; gap: 0; }
-.v-dot {
-  display: grid; place-items: center; border: 0; width: 44px; height: 44px; padding: 0;
-  border-radius: 50%; cursor: pointer; background: transparent; color: var(--green-deep);
-}
-.v-dot::after { content: ""; width: 9px; height: 9px; background: #aacdb6; border-radius: 999px; transition: width .3s var(--ease), background-color .22s; }
-.v-dot[aria-pressed="true"]::after { width: 21px; background: var(--green-deep); }
-.voice-status { color: var(--muted); font-family: var(--display-font); font-size: .86rem; font-weight: 600; text-align: center; line-height: 1.4; margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-/* Annual events: static HTML, sticky month navigation */
-.events-bg { background: radial-gradient(circle at 1px 1px, rgba(22,133,70,.065) 1px, transparent 1.3px) 0 0/32px 32px, var(--pale); }
-.event-layout { display: grid; grid-template-columns: minmax(0, 172px) minmax(0,1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
-#fjNavPanel { position: sticky; top: calc(var(--header-h) + 16px); align-self: start; max-height: calc(100vh - var(--header-h) - 32px); overflow: auto; z-index: 20; background: var(--white); border: 1px solid var(--line); border-radius: 17px; padding: 7px; box-shadow: var(--shadow); }
-#fjNavList { display: flex; flex-direction: column; gap: 3px; }
-.fj-nav-item { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-height: 42px; text-decoration: none; border-radius: 11px; padding: 8px 10px; color: var(--muted); border-left: 3px solid transparent; white-space: nowrap; transition: color .2s, background-color .2s; }
-.fj-nav-item[aria-current="location"] { border-left-color: var(--green); color: var(--green-deep); background: var(--mint); }
-.fj-mn { font-size: .97rem; font-weight: 800; line-height: 1.3; }
-.fj-lb { font: 600 .75rem/1.3 var(--display-font); letter-spacing: .07em; }
-#fjContentList { display: grid; gap: 12px; min-width: 0; }
-.fj-cc { display: grid; grid-template-columns: minmax(88px, 116px) minmax(0,1fr); gap: clamp(17px, 2.5vw, 30px); align-items: center; padding: clamp(17px, 2.7vw, 27px); min-width: 0; }
-.fj-month { color: var(--green-deep); line-height: 1.1; }
-.fj-month-number { font-family: var(--display-font); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; }
-.fj-month-unit { font-family: var(--body-font); font-size: .5em; margin-left: 2px; font-weight: 700; }
-.fj-month-en { font: 600 .74rem/1.5 var(--display-font); color: var(--muted); letter-spacing: .13em; margin-top: 4px; }
-.fj-event { min-width: 0; border-left: 3px solid var(--line); padding-left: clamp(12px, 2vw, 22px); }
-.fj-cc.special .fj-event { border-left-color: var(--green); }
-.fj-event-name { font-size: clamp(1.02rem, 2vw, 1.32rem); font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
-.fj-event-en { color: var(--muted); font-family: var(--display-font); font-weight: 600; font-size: .72rem; line-height: 1.5; letter-spacing: .09em; margin-top: 6px; overflow-wrap: anywhere; }
-.event-note { margin-top: 20px; font-size: .82rem; color: var(--muted); }
-
-/* FAQ — the familiar chat bubbles, grouped by question */
-.faq-chat { width: min(100%, 880px); margin: 0 auto; display: grid; gap: 26px; }
-.faq-pair { display: grid; gap: 10px; padding: 0 0 25px; border-bottom: 1px solid var(--line); }
-.faq-pair:last-child { padding-bottom: 0; border-bottom: 0; }
-.faq-row { display: flex; align-items: flex-start; gap: 10px; }
+nav { position: fixed; top: 3px; left: 0; right: 0; z-index: 500; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 2px solid var(--gl); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; transform: translateY(-110%); animation: navIn 0.7s 1.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes navIn { to { transform: translateY(0); } }
+.nav-logo { font-family: 'Checkpoint', 'Fredoka One', cursive; font-size: 1.3rem; color: var(--gd); letter-spacing: 2px; }
+.nav-links { display: none; }
+.hamburger { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 600; }
+.hamburger span { display: block; width: 26px; height: 2.5px; background: var(--gd); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 75vw; max-width: 300px; background: white; z-index: 550; padding: 80px 32px 40px; display: flex; flex-direction: column; gap: 20px; transform: translateX(110%); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); box-shadow: -8px 0 40px rgba(0,0,0,0.12); }
+.drawer.open { transform: translateX(0); }
+.drawer a { font-size: 1.05rem; font-weight: 700; color: var(--txt); text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid var(--gl); transition: color 0.2s, padding-left 0.2s; }
+.drw-ov { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 540; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.drw-ov.open { opacity: 1; pointer-events: auto; }
+.hero { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 20px 80px; position: relative; overflow: clip; background: linear-gradient(160deg, #e0f7ec 0%, #fff 50%, #edfaf4 100%); }
+.hero-content { width: 100%; display: flex; flex-direction: column; align-items: center; z-index: 1; }
+.hero-tag { display: inline-block; background: var(--g); color: white; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; padding: 8px 20px; border-radius: 999px; margin: 0 auto 24px; opacity: 0; transform: translateY(20px); animation: fadeUp 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) forwards; }
+.glitch-wrap { position: relative; display: inline-block; opacity: 0; transform: translateY(36px) scale(0.9); animation: logoIn 0.9s 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+.glitch { font-family: 'Checkpoint', 'Fredoka One', cursive; font-size: clamp(80px, 20vw, 230px); line-height: 1; letter-spacing: 5px; position: relative; display: inline-block; background: linear-gradient(135deg, var(--gd) 0%, var(--g) 50%, var(--y) 100%); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shaderShift 6s ease-in-out infinite; filter: drop-shadow(0 6px 36px rgba(26,171,87,0.2)); }
+.glitch::before, .glitch::after { content: 'FIJI'; position: absolute; top: 0; left: 0; font-family: 'Checkpoint', 'Fredoka One', cursive; font-size: inherit; letter-spacing: inherit; pointer-events: none; -webkit-text-fill-color: initial; background: none; }
+.glitch::before { color: #ff3d71; clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%); opacity: 0; }
+.glitch::after { color: #00e5ff; clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%); opacity: 0; }
+.glitch.ga { animation: glitchB 0.6s ease forwards, shaderShift 6s ease-in-out infinite; }
+.hero-sub { font-size: 0.8rem; font-weight: 700; color: var(--sub); letter-spacing: 3px; margin-top: 14px; opacity: 0; animation: fadeUp 0.6s 0.75s forwards; }
+.hero-desc { font-size: 0.85rem; color: var(--sub); line-height: 1.8; margin: 24px auto 0; font-weight: 400; opacity: 0; animation: fadeUp 0.6s 0.9s forwards; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hd-line { display: block; text-align: center; margin-bottom: 4px; }
+.hero-badges { display: flex; gap: clamp(4px, 1.5vw, 8px); justify-content: center; flex-wrap: nowrap; margin-top: 32px; width: 100%; opacity: 0; animation: fadeUp 0.6s 1.05s forwards; }
+.badge { background: white; border: 1.5px solid var(--g); color: var(--gd); font-size: clamp(0.55rem, 2.2vw, 0.75rem); font-weight: 700; padding: clamp(4px, 1vw, 6px) clamp(8px, 1.5vw, 16px); border-radius: 999px; box-shadow: 2px 4px 0 var(--gl); white-space: nowrap; }
+.hero-line-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--gd) 0%, #27c469 50%, var(--y) 100%); background-size: 200%; color: white; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; padding: 12px 28px; border-radius: 999px; text-decoration: none; margin-top: 28px; box-shadow: 0 8px 32px rgba(26,171,87,0.3); opacity: 0; animation: fadeUp 0.6s 1.15s forwards; }
+.hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 32px; opacity: 0; animation: fadeIn 0.8s 1.6s forwards; }
+.scroll-track { width: 2px; height: 40px; background: var(--gl); border-radius: 2px; overflow: hidden; position: relative; }
+.scroll-thumb { position: absolute; top: 0; width: 2px; height: 50%; background: var(--g); border-radius: 2px; animation: scrollDrop 1.6s ease-in-out infinite; }
+.hero-next-wrap { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; padding: 0 20px; z-index: 10; opacity: 0; animation: fadeIn 0.6s 1.3s forwards; }
+.hero-next { background: var(--y); color: #3a2a00; font-size: 0.75rem; font-weight: 900; letter-spacing: 1px; padding: 10px 24px; border-radius: 999px; text-align: center; box-shadow: 0 6px 24px rgba(245,200,66,0.4); }
+.about-num { font-family: 'Fredoka One', cursive; font-size: 2.8rem; color: var(--gl); line-height: 1; margin-bottom: 8px; }
+.about-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+.about-text { font-size: 0.9rem; color: var(--sub); line-height: 1.8; font-weight: 400; }
+.stats-label { display: inline-block; background: rgba(255,255,255,0.18); color: white; font-size: 0.6rem; font-weight: 700; letter-spacing: 3px; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; text-transform: uppercase; white-space: nowrap; }
+.stats-title { font-family: 'Fredoka One', cursive; font-size: clamp(28px, 6vw, 60px); color: white; margin-bottom: 32px; }
+.stat-num { font-family: 'Fredoka One', cursive; font-size: clamp(1.4rem, 6vw, 5rem); color: white; line-height: 1; display: block; text-shadow: 0 4px 20px rgba(0,0,0,0.16); }
+.stat-unit { font-size: clamp(0.7rem, 3vw, 1.1rem); color: var(--y); }
+.stat-label { font-size: clamp(0.45rem, 2vw, 0.55rem); font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.65); margin-top: 8px; }
+.stats-mini-bar { width: 80%; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: 12px auto 0; overflow: hidden; }
+.stats-mini-fill { height: 100%; background: var(--y); border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(0.22,1,0.36,1); }
+.act-icon { width: 48px; height: 48px; background: var(--gp); border: 2px solid var(--gl); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--gd); }
+.activity-card h3 { font-size: 1rem; font-weight: 700; color: var(--gd); margin-bottom: 6px; letter-spacing: 1px; }
+.activity-card p { font-size: 0.85rem; color: var(--sub); line-height: 1.8; }
+.feat-bg-num { position: absolute; top: 4px; right: 12px; font-family: 'Fredoka One', cursive; font-size: 4rem; color: var(--gl); line-height: 1; transition: transform 0.4s; }
+.feat-icon { width: 52px; height: 52px; margin: 0 auto 16px; background: var(--gl); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.feat-icon svg { width: 24px; height: 24px; stroke: var(--gd); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.feat-title { font-size: 1rem; font-weight: 700; color: var(--txt); margin-bottom: 8px; position: relative; z-index: 1;}
+.feat-text { font-size: 0.85rem; color: var(--sub); line-height: 1.8; position: relative; z-index: 1;}
+.voices-scroll-wrap { position: relative; overflow: hidden; width: 100%; }
+.voices-scroll { display: flex; gap: 16px; overflow-x: scroll; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; padding: 8px 10px 24px; cursor: grab; width: 100%; box-sizing: border-box; }
+.voices-scroll::-webkit-scrollbar { display: none; }
+.voice-q { font-family: Georgia, serif; font-size: 3rem; color: var(--gl); line-height: 1; margin-bottom: -8px; }
+.voice-text { font-size: 0.9rem; color: var(--txt); line-height: 1.8; margin-bottom: 20px; font-weight: 400; }
+.v-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--gd); }
+.v-name { font-size: 0.85rem; font-weight: 700; color: var(--txt); }
+.v-role { font-size: 0.7rem; color: var(--sub); margin-top: 2px; }
+.cal-card { perspective: 1000px; cursor: pointer; height: 130px; position: relative; }
+.cal-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.cal-card.flipped .cal-inner { transform: rotateY(180deg); }
+.cal-front, .cal-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 8px; text-align: center; }
+.cal-front { background: white; border: 2px solid var(--bdr); overflow: hidden; }
+.cal-back { background: linear-gradient(145deg, var(--gd) 0%, #27c467 100%); transform: rotateY(180deg); }
+.cal-month { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--gd); margin-bottom: 4px; position: relative; z-index: 1; }
+.cal-num { font-size: 0.6rem; font-weight: 700; letter-spacing: 2px; color: var(--sub); position: relative; z-index: 1; }
+.cal-icon { font-size: 1.2rem; margin-bottom: 4px; position: relative; z-index: 1; }
+.cal-back-month { font-family: 'Fredoka One', cursive; font-size: 0.75rem; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+.cal-back-events { font-size: 0.75rem; color: white; line-height: 1.5; font-weight: 700; }
+.cal-card.special .cal-front { border-color: #f5c842; background: linear-gradient(135deg, #fffdf0, white); }
+.cal-card.special .cal-month { color: #a07800; }
+.cal-card.special .cal-num { color: #c09020; }
+.cal-card.special .cal-back { background: linear-gradient(145deg, #e6a800, #f5c842); }
+#fjNavPanel { display: none !important; }
+.event-layout { display: block !important; margin-top: 24px !important; }
+#fjContentList { padding-left: 0 !important; }
+.fj-cc { padding: 24px 0 !important; }
+.fj-cc > div { flex-direction: column; gap: 12px !important; }
+.fj-cc > div > div:first-child { text-align: left !important; display: flex; align-items: center; gap: 12px; }
+.fj-cc > div > div:first-child > div:first-child { font-size: 2rem !important; }
+.fj-cc > div > div:first-child > div:last-child { margin-top: 0 !important; }
+.fj-cc > div > div:last-child { padding-left: 16px !important; }
+.countdown-wrap { background: linear-gradient(135deg, var(--gd), var(--g)); border-radius: 24px; padding: 40px 20px; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px; }
+.countdown-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,0.8); }
+.countdown-title { font-family: 'Fredoka One', cursive; font-size: 1.5rem; color: white; }
+.cd-unit { background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 12px 4px; text-align: center; backdrop-filter: blur(4px); }
+.cd-num { font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 6vw, 3rem); color: white; line-height: 1; display: block; }
+.cd-lbl { font-size: clamp(0.45rem, 2vw, 0.55rem); font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.75); margin-top: 6px; }
+.rec-type { font-size: 0.55rem; font-weight: 700; letter-spacing: 3px; color: var(--gd); background: var(--gl); padding: 4px 12px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+.rec-title { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--txt); margin-bottom: 20px; }
+.rdate { background: var(--off); border: 1.5px solid var(--bdr); border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; font-size: 0.85rem; }
+.rdate-d { font-weight: 700; color: var(--gd); font-size: 0.95rem; white-space: nowrap; min-width: 60px; }
+.rdate-p { color: var(--sub); font-weight: 400; font-size: 0.85rem; }
+.faq-row { display: flex; gap: 10px; margin-bottom: 16px; opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+.faq-row.visible { opacity: 1; transform: translateY(0); }
 .faq-row.q-row { flex-direction: row-reverse; }
-.chat-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; font: 700 1rem/1 var(--display-font); margin-top: 5px; }
-.q-avatar { background: var(--green-deep); color: white; }
-.a-avatar { background: var(--mint); color: var(--green-deep); }
-.chat-bubble { padding: 13px 18px; border-radius: 17px; font-size: .95rem; line-height: 1.8; max-width: min(82%, 690px); overflow-wrap: anywhere; }
-.q-bubble { color: white; background: var(--green-deep); border-top-right-radius: 5px; font-weight: 700; }
-.a-bubble { background: white; border: 1px solid var(--line); border-top-left-radius: 5px; box-shadow: var(--shadow); color: var(--ink); }
+.chat-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: 0.75rem; font-weight: 700; align-self: flex-end; }
+.q-avatar { background: var(--g); color: white; }
+.a-avatar { background: var(--gl); color: var(--gd); }
+.chat-bubble { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.85rem; line-height: 1.6; font-weight: 400; }
+.q-bubble { background: var(--gd); color: white; border-bottom-right-radius: 4px; }
+.a-bubble { background: white; color: var(--txt); border: 1.5px solid var(--bdr); border-bottom-left-radius: 4px; }
+.sns-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+.sns-icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.sns-icon.ln { background: #06c755; }
+.sns-icon svg { width: 28px; height: 28px; fill: white; }
+.sns-name { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--txt); }
+.sns-handle { font-size: 0.75rem; font-weight: 700; color: var(--gd); background: var(--gp); border: 1.5px solid var(--bdr); padding: 4px 16px; border-radius: 999px; }
+.sns-desc { font-size: 0.85rem; color: var(--sub); line-height: 1.8; }
+.cta-section { background: linear-gradient(150deg, var(--gd) 0%, #23c262 60%, var(--g) 100%); padding: 80px 20px; text-align: center; position: relative; overflow: hidden; }
+.cta-title { font-family: 'Fredoka One', cursive; font-size: clamp(20px, 5.5vw, 80px); color: white; line-height: 1.1; margin-bottom: 20px; white-space: nowrap; }
+.cta-text { font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.9; margin: 0 auto 32px; }
+.cta-btn { display: inline-block; background: white; color: var(--gd); font-family: 'Fredoka One', cursive; font-size: 1.1rem; letter-spacing: 2px; padding: 16px 40px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 44px rgba(0,0,0,0.16); position: relative; overflow: hidden; transition: transform 0.38s, box-shadow 0.38s; }
+footer { background: var(--txt); padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.footer-logo { font-family: 'Checkpoint', 'Fredoka One', cursive; font-size: 1.4rem; color: white; letter-spacing: 2px; }
+.footer-logo span { color: var(--g); }
+.footer-copy { font-size: 0.6rem; color: rgba(255,255,255,0.35); letter-spacing: 1px; }
+.map-iframe { display: block; width: 100%; height: 250px; border: none; }
+#floatToc { display: none !important; }
+.fab { position: fixed; bottom: 20px; right: 20px; z-index: 400; background: var(--gd); color: white; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; padding: 12px 20px; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 32px rgba(26,171,87,0.35); display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s, transform 0.4s; }
+@media(min-width: 1025px) {
+html { font-size: 18px; }
+.section, .stats-bg, .features-bg, .voices-bg, .events-bg, .recruit-bg, .faq-bg, .sns-bg { padding: 100px 80px; }
+.events-bg { padding: 100px 24px; }
+.cta-section { padding: 140px 80px; }
+.hero { padding: 160px 48px 120px; }
+.hero-tag { font-size: 0.7rem; padding: 9px 26px; }
+.hero-sub { font-size: 0.95rem; }
+.hero-desc { font-size: 1.05rem; line-height: 2.1; max-width: 760px; flex-direction: column; justify-content: center; margin: 28px auto 0; }
+.hd-line { display: block; margin: 0; text-align: center; }
+.hero-badges { gap: 8px; }
+.badge { font-size: 0.75rem; padding: 6px 16px; border-width: 2px; }
+.hero-line-btn { font-size: 0.9rem; padding: 14px 36px; }
+.about-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.stats-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.activity-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.features-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cal-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.countdown-timer { grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 640px; }
+.recruit-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.sns-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 0.75rem; font-weight: 700; color: var(--sub); text-decoration: none; position: relative; }
+.hamburger { display: none; }
+.about-card, .feature-card, .recruit-card, .sns-card { padding: 44px 40px; }
+.activity-card { padding: 34px 28px; flex-direction: row; align-items: flex-start; }
+.voice-card { flex: 0 0 min(560px, 38vw); padding: 40px 44px; }
+.stat-card { padding: 28px 16px; }
+.cd-unit { padding: 16px 8px; }
+.chat-bubble { max-width: 72%; padding: 16px 20px; font-size: 0.92rem; }
+.fab { bottom: 28px; right: 28px; font-size: 0.82rem; padding: 13px 24px; }
+#fjNavPanel { display: block !important; }
+.event-layout { display: flex !important; flex-direction: row !important; gap: 0 !important; align-items: flex-start !important; }
+#fjContentList { padding-left: 40px !important; }
+.fj-cc { padding: 44px 0 !important; }
+.fj-cc > div { flex-direction: row !important; gap: 28px !important; }
+.fj-cc > div > div:first-child { text-align: right !important; display: block; }
+.fj-cc > div > div:first-child > div:first-child { font-size: 3rem !important; }
+.fj-cc > div > div:first-child > div:last-child { margin-top: 4px !important; }
+.fj-cc > div > div:last-child { padding-left: 22px !important; }
+#floatToc { display: flex !important; }
+.map-iframe { height: 360px; }
+footer { flex-direction: row; justify-content: space-between; text-align: left; padding: 40px 48px; }
+}
+@keyframes loaderAssemble { 0% { opacity: 0; letter-spacing: 40px; filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; letter-spacing: 10px; } }
+@keyframes ballBounce { from { transform: translateY(0) scaleX(1) scaleY(1); } to { transform: translateY(-28px) scaleX(0.88) scaleY(1.12); } }
+@keyframes shadowPulse { from { width: 24px; opacity: 0.4; } to { width: 16px; opacity: 0.15; } }
+@keyframes loaderFill { from { width: 0; } to { width: 100%; } }
+@keyframes scrollDrop { 0% { top: -50%; opacity: 1; } 100% { top: 110%; opacity: 0; } }
+@keyframes fabPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.6; } }
+@keyframes ctaPulse { 0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; } 50% { transform: translate(-50%,-50%) scale(3.2); opacity: 0; } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes glitchB { 0% { transform: translate(0); } 10% { transform: translate(-4px,1px) skewX(-3deg); } 30% { transform: translate(3px,-1px); } 50%, 100% { transform: translate(0); } }
+@keyframes shaderShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.reveal { opacity: 0; transform: translateY(40px) scale(0.97); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+.reveal-scale { opacity: 0; transform: scale(0.80) translateY(40px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal-scale.visible { opacity: 1; transform: scale(1) translateY(0); }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+#loader { position: fixed; inset: 0; background: white; z-index: 9800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; transition: opacity 0.5s ease, visibility 0.5s; }
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-logo { font-family: 'Checkpoint', 'Fredoka One', cursive; font-size: clamp(72px, 16vw, 160px); color: var(--gd); opacity: 0; animation: loaderAssemble 1.2s cubic-bezier(0.22,1,0.36,1) forwards; }
+.loader-ball { width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2ecc71, #1aab57); position: relative; animation: ballBounce 0.55s ease-in-out infinite alternate; }
+.loader-ball::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 24px; height: 6px; background: rgba(26,171,87,0.18); border-radius: 50%; animation: shadowPulse 0.55s ease-in-out infinite alternate; }
+.loader-bar-wrap { width: 200px; height: 3px; background: var(--gl); border-radius: 2px; overflow: hidden; }
+.loader-bar { height: 100%; background: linear-gradient(90deg, var(--gd), var(--y)); border-radius: 2px; animation: loaderFill 1.1s ease forwards; }
+.loader-txt { font-size: 0.7rem; font-weight: 700; letter-spacing: 4px; color: var(--sub); }
+.court-svg { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; z-index: 0; }
+.court-svg line, .court-svg rect, .court-svg circle { stroke: #1aab57; fill: none; }
+.bg-orb { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+.orb-a { width: 680px; height: 680px; background: radial-gradient(circle, rgba(46,204,113,0.11) 0%, transparent 70%); top: -180px; right: -180px; }
+.orb-b { width: 440px; height: 440px; background: radial-gradient(circle, rgba(46,204,113,0.07) 0%, transparent 70%); bottom: -80px; left: -80px; }
+.orb-c { width: 240px; height: 240px; background: radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%); top: 28%; left: 6%; }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(46,204,113,0.16) 1.5px, transparent 1.5px); background-size: 44px 44px; mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 100%); }
+.cta-ring { position: absolute; border-radius: 50%; border: 52px solid rgba(255,255,255,0.05); pointer-events: none; }
+.cta-r1 { width: 580px; height: 580px; top: -190px; right: -130px; }
+.cta-r2 { width: 400px; height: 400px; bottom: -90px; left: -90px; }
+.cta-r3 { width: 220px; height: 220px; border-width: 26px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: ctaPulse 3.8s ease-in-out infinite; }
+.fab.visible { opacity: 1; transform: translateY(0); }
+.fab-dot { width: 8px; height: 8px; background: var(--y); border-radius: 50%; animation: fabPulse 1.5s ease-in-out infinite; }
+#prog { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gd), var(--y)); z-index: 9999; transition: width 0.1s linear; border-radius: 0 2px 2px 0; }
+#heroCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-content, .glitch-wrap, .glitch, .bg-orb, .hero-dots, .about-card, .feature-card, .activity-card, .recruit-card, .sns-card, .voice-card, .cal-inner, .fab, #prog, #heroCanvas { transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sns-grid{grid-template-columns:minmax(0,720px)!important;justify-content:center}
 
-/* Instagram and contact — keep an independent link when the embed is unavailable */
-.ig-preview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-.ig-preview-mark { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 15px; background: linear-gradient(150deg, #9330a1, #c63275 54%, #c9652f); color: white; }
-.ig-preview-mark .icon { width: 25px; height: 25px; }
-.ig-preview-kicker { font: 600 .72rem/1.5 var(--display-font); color: var(--green-deep); letter-spacing: .12em; }
-.ig-preview-head h3 { color: var(--ink); font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
-.ig-live-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; flex: none; background: white; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font: 600 .74rem/1.5 var(--display-font); color: var(--green-deep); letter-spacing: .06em; }
-.ig-live-badge::before { content: ""; background: var(--green); width: 7px; height: 7px; border-radius: 50%; }
-.ig-preview-layout { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(14px, 2vw, 24px); align-items: stretch; }
-.ig-embed-shell { display: flex; flex-direction: column; overflow: hidden; }
-.ig-embed-stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 340px; background: radial-gradient(circle at 50% 20%, #edf8f1, transparent 57%), white; }
-.ig-embed-placeholder { padding: clamp(22px, 4vw, 38px) 15px; display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; min-width: 0; text-align: center; }
-.ig-embed-placeholder .ig-preview-mark { width: 56px; height: 56px; }
-.ig-embed-placeholder strong { font: 600 clamp(.98rem, 2.2vw, 1.3rem)/1.4 var(--display-font); color: var(--ink); overflow-wrap: anywhere; }
-.ig-status { color: var(--muted); max-width: 300px; font-size: .82rem; line-height: 1.75; }
-.ig-load-meter { display: none; width: 96px; height: 3px; border-radius: 9px; background: #e1eee6; overflow: hidden; }
-.ig-embed-shell.loading .ig-load-meter { display: block; }
-.ig-load-meter::after { content: ""; display: block; height: 100%; width: 40%; background: var(--green); border-radius: inherit; animation: loading-meter 1.15s ease-in-out infinite alternate; }
-@keyframes loading-meter { from { transform: translateX(0); } to { transform: translateX(150%); } }
-.ig-embed-host { width: 100%; min-width: 0; overflow: hidden; }
-.ig-embed-shell.loading .ig-embed-host { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
-.ig-embed-host .instagram-media, .ig-embed-host iframe { display: block; width: 100% !important; min-width: 0 !important; max-width: 100% !important; margin: 0 auto !important; border: 0 !important; box-shadow: none !important; }
-.ig-embed-foot { display: flex; justify-content: center; gap: 6px; padding: 12px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; text-align: center; flex-wrap: wrap; align-items: center; line-height: 1.6; }
-.ig-embed-foot a { color: var(--green-deep); font-weight: 700; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; gap: 4px; }
-.ig-profile-card {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px;
-  min-width: 0; position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius);
-  padding: clamp(25px, 4vw, 48px); min-height: 340px; color: white; text-decoration: none;
-  background: radial-gradient(circle at 99% 0, rgba(255,195,115,.20), transparent 43%), linear-gradient(142deg,#69248e 0%,#9c266e 48%,#ab3f50 100%);
-  box-shadow: 0 8px 24px rgba(118,36,99,.15);
-  transition: transform .32s var(--ease), box-shadow .32s;
+:root{--ease-spring:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.4,0,.2,1)}
+body{font-size:16px;line-height:1.75}
+::selection{background:var(--gl);color:var(--txt)}
+html{scrollbar-color:var(--g) var(--gp);scrollbar-width:thin}
+body::-webkit-scrollbar{width:10px}body::-webkit-scrollbar-track{background:var(--gp)}body::-webkit-scrollbar-thumb{background:linear-gradient(var(--g),var(--gd));border:2px solid var(--gp);border-radius:999px}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(245,200,66,.8);outline-offset:4px}
+.section,.stats-bg,.features-bg,.voices-bg,.faq-bg,.sns-bg,#events{scroll-margin-top:72px}
+nav{transition:box-shadow .35s var(--ease-soft),background-color .35s var(--ease-soft),padding .35s var(--ease-spring)}
+nav.scrolled{background:rgba(255,255,255,.96);box-shadow:0 12px 38px rgba(20,74,45,.1)}
+.nav-logo{transition:transform .35s var(--ease-spring),letter-spacing .35s var(--ease-spring)}
+.nav-logo:hover{transform:translateY(-2px) rotate(-2deg);letter-spacing:3px}
+.hero{isolation:isolate}
+.hero-content{width:min(100%,1080px);margin:0 auto}
+.hero-tag{margin-bottom:18px;box-shadow:0 8px 28px rgba(26,171,87,.18)}
+.glitch-wrap{display:block;margin:0 auto;opacity:0;transform:translateY(28px) scale(.9);animation:logoIn .95s .38s var(--ease-spring) forwards}
+.glitch-wrap::before{content:'';position:absolute;width:18px;height:18px;top:50%;left:50%;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--y) 15% 58%,#d9a914 100%);box-shadow:0 5px 18px rgba(186,139,0,.28);z-index:3;animation:logoBallOrbit 7s 1.25s linear infinite;opacity:0}
+.glitch{min-width:4.1ch;text-align:center}
+.glitch.ga::before{animation:glitchTop .6s ease forwards}.glitch.ga::after{animation:glitchBottom .6s ease forwards}
+.hero-sub{margin-top:10px}.hero-desc{letter-spacing:.015em}
+.hero-badges{margin-top:36px}
+.badge{animation:badgeFloat 5s ease-in-out infinite;will-change:transform}
+.badge:nth-child(2){animation-delay:-1.2s}.badge:nth-child(3){animation-delay:-2.4s}.badge:nth-child(4){animation-delay:-3.6s}
+.hero-line-btn{position:relative;overflow:hidden;isolation:isolate}
+.hero-line-btn::after{content:'';position:absolute;inset:-60% auto -60% -35%;width:24%;background:rgba(255,255,255,.42);transform:rotate(18deg) translateX(-260%);transition:transform .8s var(--ease-spring);z-index:-1}
+.hero-line-btn:hover::after{transform:rotate(18deg) translateX(700%)}
+.orb-a{animation:orbBreathe 13s ease-in-out infinite}.orb-b{animation:orbBreathe 16s -5s ease-in-out infinite}.orb-c{animation:orbBreathe 11s -8s ease-in-out infinite}
+.hero-dots{animation:dotsDrift 22s linear infinite}
+.sec-label{font-size:.66rem;letter-spacing:.28em;padding:7px 18px;margin-bottom:18px}
+.sec-title{margin-bottom:24px;letter-spacing:.01em}
+.sec-title::after{width:72px;transform:scaleX(0);transform-origin:left;transition:transform .85s .15s var(--ease-spring)}
+.sec-title.visible::after{transform:scaleX(1)}
+.sec-lead{font-size:1rem;line-height:2.05;margin-bottom:56px;letter-spacing:.015em}
+.about-grid,.activity-grid,.features-grid,.sns-grid{gap:24px}
+.about-card,.feature-card,.activity-card,.sns-card,.voice-card{transition-duration:.48s;transition-timing-function:var(--ease-spring)}
+.about-card{padding:38px 34px}
+.about-num{transition:transform .42s var(--ease-spring),color .35s ease}
+.about-card:hover .about-num{transform:translateY(-4px) rotate(-3deg);color:var(--g)}
+.activity-card{padding:30px 26px;gap:18px}
+.act-icon{transition:transform .42s var(--ease-spring),background-color .3s ease,box-shadow .3s ease}
+.activity-card:hover .act-icon{transform:translateY(-5px) rotate(-5deg);background:var(--gl);box-shadow:0 10px 24px rgba(26,171,87,.14)}
+.map-preview-card{position:relative;background:#fff;transition:transform .48s var(--ease-spring),box-shadow .48s var(--ease-spring),border-color .3s ease}.map-preview-card:hover{transform:translateY(-4px);border-color:var(--g);box-shadow:0 30px 76px rgba(26,171,87,.16)}
+.map-preview-head{position:relative;z-index:2}.map-preview-head>svg{filter:drop-shadow(0 3px 7px rgba(26,171,87,.18))}.map-frame-wrap{position:relative;background:var(--gp)}
+.map-iframe{filter:saturate(.88) contrast(.98);transition:filter .35s ease}.map-preview-card:hover .map-iframe{filter:saturate(1) contrast(1)}
+.map-preview-foot{background:#fff}.map-preview-foot>a{transition:transform .32s var(--ease-spring),background-color .25s ease,box-shadow .25s ease}.map-preview-foot>a:hover{transform:translateY(-2px);background:var(--g)!important;box-shadow:0 9px 22px rgba(26,171,87,.22)}
+.cdiv svg{width:104%;max-width:none;left:-2%;animation:waveDrift 12s ease-in-out infinite;transform-origin:center bottom}
+.feature-card{padding:38px 30px}
+.feat-title{font-size:1.02rem;line-height:1.65}.feat-text{font-size:.9rem;line-height:1.95}
+.stat-card{position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 66%);transform:translateX(-130%);transition:transform .9s var(--ease-spring);pointer-events:none}
+.stat-card:hover::after{transform:translateX(130%)}
+.voice-card{padding:34px 36px}.voice-text{font-size:.96rem;line-height:2.05}
+.faq-chat{gap:4px}.faq-row{margin-bottom:18px}.chat-bubble{line-height:1.9}
+.faq-row:hover .chat-avatar{transform:translateY(-3px) scale(1.08)}.chat-avatar{transition:transform .32s var(--ease-spring)}
+.fj-cc{transition:opacity .65s var(--ease-spring),transform .65s var(--ease-spring),background-color .3s ease;border-radius:18px}.fj-cc:hover{background:rgba(255,255,255,.52)}
+.fj-event-name{font-size:clamp(1.38rem,2vw,1.65rem)!important;line-height:1.45!important;letter-spacing:.015em}
+.fj-event-en{font-size:.64rem!important;line-height:1.6!important;letter-spacing:.32em!important}
+#fjNavList .fj-mn{letter-spacing:.02em}#fjNavList .fj-lb{font-size:.5rem!important;letter-spacing:.3em!important}
+.sns-card{padding:44px 36px}.sns-card:hover .sns-handle{background:var(--gl)}
+.sns-handle{transition:background-color .3s ease,transform .3s var(--ease-spring)}
+.sns-card:hover .sns-handle{transform:translateY(-2px)}
+#sns .sec-lead{margin-bottom:34px}
+.ig-live-panel{margin-top:4px;padding-top:0}
+.ig-preview-head{display:flex;align-items:center;gap:14px;max-width:1040px;margin:0 auto 24px}
+.ig-preview-mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#f09433,#dc2743 50%,#bc1888);box-shadow:0 10px 26px rgba(188,24,136,.2)}
+.ig-preview-mark svg{width:23px;height:23px;fill:#fff}.ig-preview-kicker{font-size:.58rem;font-weight:900;letter-spacing:.28em;color:var(--gd);margin-bottom:2px}.ig-preview-head h3{font-size:1.22rem;line-height:1.4;margin:0;color:var(--txt)}
+.ig-live-badge{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1.5px solid var(--bdr);border-radius:999px;background:#fff;color:var(--sub);font-size:.62rem;font-weight:900;letter-spacing:.14em}.ig-live-badge i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px rgba(46,204,113,.12);animation:igLive 1.8s ease-in-out infinite}
+.ig-preview-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(280px,1fr);gap:26px;align-items:stretch;max-width:1040px;margin:0 auto}
+.ig-embed-shell{position:relative;min-height:540px;display:grid;place-items:center;overflow:hidden;background:#fff;border:2px solid var(--bdr);border-radius:24px;box-shadow:0 18px 54px rgba(26,171,87,.1)}
+.ig-embed-shell .instagram-media{width:100%!important;min-width:0!important;max-width:540px!important;margin:0 auto!important;border:0!important;box-shadow:none!important;background:#fff!important}
+.ig-embed-shell iframe{max-width:100%!important;margin:0 auto!important}
+.ig-skeleton{position:absolute;inset:0;z-index:3;padding:22px;background:#fff;transition:opacity .45s ease,visibility .45s ease;pointer-events:none}.ig-embed-shell.ready .ig-skeleton,.ig-embed-shell.fallback .ig-skeleton{opacity:0;visibility:hidden}
+.ig-sk-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.ig-sk-head span{width:42px;height:42px;border-radius:50%;background:var(--gl)}.ig-sk-head b{height:12px;width:38%;border-radius:999px;background:var(--gl)}.ig-sk-photo{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(105deg,var(--gp) 20%,#fff 42%,var(--gp) 64%);background-size:220% 100%;animation:igShimmer 1.45s linear infinite}.ig-sk-line{height:11px;width:74%;border-radius:999px;background:var(--gl);margin-top:20px}.ig-sk-line.short{width:48%;margin-top:10px}
+.ig-embed-fallback{min-height:500px;width:100%;padding:44px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--sub);text-decoration:none;background:radial-gradient(circle at 50% 18%,rgba(46,204,113,.13),transparent 38%),#fff}.ig-embed-fallback span{font-size:.78rem}.ig-embed-fallback strong{font-family:'Fredoka One',cursive;font-size:1.35rem;color:var(--txt)}.ig-embed-fallback small{font-size:.72rem;color:var(--gd);font-weight:700}
+.ig-profile-card{position:relative;isolation:isolate;overflow:hidden;min-height:540px;padding:54px 38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:24px;border:2px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;background:linear-gradient(145deg,#833ab4 0%,#c13584 34%,#e1306c 62%,#f77737 100%);box-shadow:0 20px 58px rgba(193,53,132,.22);transition:transform .48s var(--ease-spring),box-shadow .48s var(--ease-spring)}
+.ig-profile-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 30px 74px rgba(193,53,132,.3)}.ig-profile-glow{position:absolute;width:330px;height:330px;border-radius:50%;top:-150px;right:-120px;background:rgba(255,255,255,.2);filter:blur(3px);z-index:-1;transition:transform .7s var(--ease-spring)}.ig-profile-card:hover .ig-profile-glow{transform:scale(1.22) translate(-18px,18px)}
+.ig-profile-logo{font-family:'Checkpoint','Fredoka One',cursive;font-size:4.2rem;line-height:1;letter-spacing:.08em;margin-bottom:18px}.ig-profile-logo span{color:var(--y)}.ig-profile-handle{font-family:'Fredoka One',cursive;font-size:1.15rem;letter-spacing:.04em;margin-bottom:20px}.ig-profile-card p{font-size:.9rem;line-height:2;color:rgba(255,255,255,.9);margin:0 0 32px}.ig-profile-cta{display:inline-flex;align-items:center;gap:12px;padding:12px 19px;border-radius:999px;background:#fff;color:#b42672;font-size:.78rem;font-weight:900;box-shadow:0 9px 26px rgba(93,19,78,.18)}.ig-profile-cta span{font-size:1rem;transition:transform .3s var(--ease-spring)}.ig-profile-card:hover .ig-profile-cta span{transform:translateX(5px)}
+.ig-preview-note{max-width:1040px;margin:16px auto 0;font-size:.68rem;line-height:1.8;color:var(--sub);opacity:.65}
+.cta-section{display:grid;place-items:center}
+.cta-content{width:min(100%,1000px);max-width:none;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cta-title,.cta-text{width:100%;margin-left:auto;margin-right:auto;text-align:center!important}
+.cta-title{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cta-title-line{display:block;width:max-content;max-width:100%;text-align:center;transform:translateX(.16em)}
+.cta-title{transform:translateX(.5em)}
+.cta-text{font-size:1rem;line-height:2.15;margin-bottom:44px}
+.cta-btn{isolation:isolate;align-self:center}
+.cta-btn::before{content:'';position:absolute;top:-80%;left:-35%;width:24%;height:260%;background:rgba(255,255,255,.62);transform:rotate(18deg) translateX(-300%);transition:transform .85s var(--ease-spring);z-index:2;pointer-events:none}
+.cta-btn:hover::before{transform:rotate(18deg) translateX(750%)}
+.footer-logo{transition:transform .35s var(--ease-spring)}.footer-logo:hover{transform:translateY(-3px) rotate(-2deg)}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes orbBreathe{0%,100%{scale:1;opacity:1}50%{scale:1.08;opacity:.72}}
+@keyframes logoIn{0%{opacity:0;transform:translateY(30px) scale(.86);filter:blur(8px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes logoBallOrbit{0%{opacity:0;transform:rotate(0deg) translateX(clamp(74px,11vw,150px)) rotate(0deg) scale(.75)}7%{opacity:1}50%{opacity:1;transform:rotate(180deg) translateX(clamp(74px,11vw,150px)) rotate(-180deg) scale(1)}93%{opacity:1}100%{opacity:0;transform:rotate(360deg) translateX(clamp(74px,11vw,150px)) rotate(-360deg) scale(.75)}}
+@keyframes glitchTop{0%,100%{opacity:0;transform:translate(0)}12%{opacity:.72;transform:translate(-6px,-1px)}30%{opacity:0}42%{opacity:.4;transform:translate(4px,1px)}55%{opacity:0}}
+@keyframes glitchBottom{0%,100%{opacity:0;transform:translate(0)}12%{opacity:.62;transform:translate(6px,1px)}30%{opacity:.18;transform:translate(-3px,2px)}55%{opacity:0}}
+@keyframes dotsDrift{from{background-position:0 0}to{background-position:44px 44px}}
+@keyframes waveDrift{0%,100%{transform:translateX(0) scaleY(1)}50%{transform:translateX(1.5%) scaleY(1.08)}}
+@keyframes igShimmer{from{background-position:150% 0}to{background-position:-70% 0}}
+@keyframes igLive{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+@media(min-width:1025px){
+  .section,.stats-bg,.features-bg,.voices-bg,.faq-bg,.sns-bg{padding-top:112px;padding-bottom:112px}
+  #events{padding-top:112px!important;padding-bottom:92px!important}
+  .hero{padding-top:168px;padding-bottom:128px}
+  .glitch{font-size:clamp(110px,13vw,190px)}
+  .hero-desc{font-size:1.02rem;line-height:2.15}
+  .sec-title{font-size:clamp(44px,4.6vw,72px)}
+  .sec-lead{font-size:1.02rem;max-width:840px}
+  .about-card,.feature-card{min-height:100%}
+  .stats-grid{gap:22px}
+  .stat-card{padding:34px 18px}
+  .activity-grid{gap:28px}
+  .fj-cc>div>div:first-child>div:first-child{font-size:3.15rem!important}
+  .voices-scroll{padding-top:14px;padding-bottom:30px}
+  .faq-row{margin-bottom:20px}
+  .ig-live-panel{margin-top:8px;padding-top:0}
+  .cta-title{transform:translateX(1em)}
+  .cta-section{padding-top:132px;padding-bottom:132px}
 }
-.ig-profile-card::before, .ig-profile-card::after { content: ""; position: absolute; pointer-events: none; z-index: -1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; width: 380px; height: 380px; top: -200px; right: -110px; }
-.ig-profile-card::after { width: 300px; height: 300px; top: -140px; right: -70px; }
-.ig-profile-logo { color: white; font: 700 clamp(3rem, 6.4vw, 5rem)/.95 var(--display-font); letter-spacing: -.045em; }
-.ig-profile-logo span { color: #ffdc76; }
-.ig-profile-handle { font: 600 clamp(1.03rem, 2.1vw, 1.24rem)/1.5 var(--display-font); overflow-wrap: anywhere; max-width: 100%; }
-.ig-profile-desc { font-size: .94rem; line-height: 1.9; color: #fff5fb; margin: 0 0 7px; }
-.ig-profile-cta { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 999px; background: white; color: #92215b; min-height: 46px; padding: 9px 15px; font-size: .88rem; font-weight: 800; text-align: center; }
-.ig-profile-cta .icon { transition: transform .3s var(--ease); }
-.ig-preview-note { margin-top: 13px; font-size: .78rem; color: var(--muted); line-height: 1.8; }
+@media(max-width:1024px){
+  .section,.stats-bg,.features-bg,.voices-bg,.faq-bg,.sns-bg{padding:82px 22px}
+  #events{padding:82px 22px 64px!important}
+  .hero{padding:112px 20px 88px}
+  .glitch{font-size:clamp(76px,22vw,116px)}
+  .hero-desc{font-size:.9rem;line-height:1.95}
+  .hero-badges{margin-top:30px;gap:9px}
+  .badge{font-size:.72rem;padding:7px 14px}
+  .sec-title{font-size:clamp(34px,9vw,48px);margin-bottom:20px}
+  .sec-lead{font-size:.92rem;line-height:1.95;margin-bottom:40px}
+  .about-card,.feature-card,.sns-card{padding:30px 24px}
+  .activity-card{padding:26px 22px}
+  .map-preview-head,.map-preview-foot{padding-left:18px!important;padding-right:18px!important}.map-preview-head>span:last-child{width:100%;margin-left:26px!important}.map-preview-foot>div{flex:1 1 100%}.map-preview-foot>a{margin-left:0!important}
+  .voice-card{padding:28px 26px}
+  .fj-cc>div>div:first-child>div:first-child{font-size:2.15rem!important}
+  .fj-event-name{font-size:clamp(1.24rem,5vw,1.44rem)!important}
+  .fj-event-en{font-size:.6rem!important;letter-spacing:.25em!important}
+  .voice-text{font-size:.92rem}
+  .chat-bubble{font-size:.88rem;padding:15px 17px;max-width:84%}
+  #sns .sec-lead{margin-bottom:28px}
+  .ig-live-panel{margin-top:0;padding-top:0}.ig-preview-layout{grid-template-columns:1fr}.ig-embed-shell,.ig-profile-card{min-height:500px}.ig-profile-card{padding:44px 30px}.ig-profile-logo{font-size:3.5rem}.ig-preview-head h3{font-size:1.05rem}.ig-live-badge{padding:6px 10px}
+  .cta-section{padding:92px 22px}
+  .cta-title{font-size:clamp(30px,9vw,48px);white-space:normal}
+  .cta-text{font-size:.92rem;margin-bottom:36px}
+  .cta-btn{font-size:1.05rem;padding:17px 34px}
+  footer{padding:38px 22px}
+}
+@media(max-width:720px){.hero-desc{display:block!important}.hd-line{white-space:normal}.sns-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.glitch-wrap{opacity:1!important;transform:none!important;filter:none!important}.glitch-wrap::before,.badge,.orb-a,.orb-b,.orb-c,.hero-dots,.cdiv svg,.ig-sk-photo,.ig-live-badge i{animation:none!important}.sec-title::after{transition:none;transform:scaleX(1)}.hero-line-btn::after,.cta-btn::before,.stat-card::after{display:none}}
 
-/* The original closing message and footer */
-.cta-section { text-align: center; padding-top: clamp(60px, 9vw, 110px); padding-bottom: clamp(60px, 9vw, 110px); }
-.cta-ring { position: absolute; pointer-events: none; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; z-index: -1; width: min(580px, 80vw); aspect-ratio: 1; top: -250px; right: -150px; }
-.cta-ring--two { top: auto; right: auto; bottom: -280px; left: -150px; }
-.cta-content { display: flex; flex-direction: column; align-items: center; max-width: 720px; margin: auto; }
-.cta-tag { font: 600 .8rem/1.6 var(--display-font); letter-spacing: .2em; color: #f5d772; margin-bottom: 16px; }
-.cta-title { font-size: clamp(28px, 4.5vw, 54px); line-height: 1.35; font-weight: 900; letter-spacing: -.02em; text-wrap: balance; }
-.cta-title span { display: block; }
-.cta-text { margin: 20px auto 27px; color: #ebfff0; font-size: .98rem; line-height: 1.95; }
-.cta-btn { min-height: 52px; padding-inline: clamp(22px, 4vw, 35px); border: 0; box-shadow: 0 8px 22px rgba(5,39,21,.19); }
-.site-footer { background: #142e23; color: white; padding: 28px var(--gutter) max(28px, calc(env(safe-area-inset-bottom) + 14px)); }
-.footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
-.footer-logo .brand-word { color: white; font-size: 1.8rem; }
-.footer-copy { color: #b5cdbf; font-size: .73rem; text-align: center; line-height: 1.6; }
-.back-top { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 6px 11px; text-decoration: none; font-weight: 700; font-size: .78rem; border-radius: 10px; border: 1px solid #4e6c5b; }
-
-/* Discrete animations; the HTML is readable immediately without JavaScript. */
-@keyframes section-enter { from { opacity: .2; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes line-enter { from { transform: scaleX(.2); } to { transform: scaleX(1); } }
-.reveal.is-revealed { animation: section-enter .6s var(--delay, 0ms) var(--ease) backwards; }
-.sec-title.is-revealed::after { animation: line-enter .58s .10s var(--ease) backwards; }
-.d1 { --delay: 65ms; } .d2 { --delay: 130ms; } .d3 { --delay: 195ms; }
-@media (hover: hover) and (pointer: fine) {
-  .nav-links a:hover, .drawer-links a:hover, .fj-nav-item:hover { color: var(--green-deep); background: var(--mint); }
-  .btn:hover { background-color: var(--green-dark); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-  .btn--light:hover, .btn--outline:hover { background: var(--pale); color: var(--green-deep); }
-  .btn:hover .icon, .ig-profile-card:hover .ig-profile-cta .icon { transform: translateX(3px); }
-  .hero-line-btn:hover .icon { transform: translateY(3px); }
-  .icon-btn:hover { background: var(--mint); border-color: #a1cbb0; }
-  .card-hover:hover { transform: translateY(-4px); border-color: #9ac9ae; box-shadow: var(--shadow-hover); }
-  .about-card:hover .about-num, .activity-card:hover .act-icon, .feature-card:hover .feat-icon { transform: translateY(-3px) rotate(-4deg); background: #ccefd9; }
-  .ig-profile-card:hover { transform: translateY(-4px); box-shadow: 0 15px 32px rgba(118,36,99,.2); }
-  .back-top:hover { background: #284a37; }
-}
-@media (min-width: 1320px) and (min-height: 520px) { #floatToc { display: block; } }
-
-/* Tablet, phones and short/landscape viewports */
-@media (max-width: 1050px) {
-  :root { --header-h: 114px; }
-  .nav-inner { flex-wrap: wrap; gap: 0; padding-top: 9px; padding-bottom: 7px; }
-  .nav-logo { min-height: 43px; }
-  .nav-links { width: 100%; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
-  .nav-links a { padding-inline: 10px; flex-shrink: 0; }
-  .drawer-ready { --header-h: 64px; }
-  .drawer-ready .nav-inner { min-height: 60px; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; }
-  .drawer-ready .nav-links { display: none; }
-  .drawer-ready .hamburger { display: grid; }
-  .sec-title { font-size: clamp(29px, 5vw, 46px); }
-  .features-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .event-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  #fjNavPanel { top: calc(var(--header-h) + 6px); padding: 5px; max-height: none; }
-  #fjNavList { flex-direction: row; overflow-x: auto; gap: 4px; scrollbar-width: thin; padding: 2px 2px 5px; scroll-padding-inline: 6px; }
-  .fj-nav-item { flex: none; min-width: 68px; min-height: 48px; padding: 5px 9px; flex-direction: column; justify-content: center; gap: 1px; border-left: 0; border-bottom: 3px solid transparent; }
-  .fj-nav-item[aria-current="location"] { border-bottom-color: var(--green); }
-  .fj-cc { scroll-margin-top: 80px; }
-}
-@media (max-width: 750px) {
-  :root { --space: 54px; --radius: 18px; }
-  body { font-size: 15px; }
-  .hero { min-height: max(0px, calc(100svh - var(--header-h))); padding-top: clamp(32px, 6vh, 54px); padding-bottom: 30px; }
-  .glitch, .hero-ball { font-size: clamp(94px, 25vw, 140px); }
-  .hero-tag { letter-spacing: .035em; }
-  .hero-sub { max-width: 350px; letter-spacing: .075em; margin-bottom: 17px; }
-  .hero-desc { font-size: .91rem; line-height: 1.85; max-width: 480px; }
-  .hero-badges { margin-top: 18px; gap: 7px; }
-  .badge { padding: 6px 12px; font-size: .76rem; }
-  .hero-line-btn { margin-top: 20px; }
-  .hero-scroll { margin-top: 12px; }
-  .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .stat-num { font-size: clamp(2rem, 7.4vw, 3rem); }
-  .activity-card { padding: 19px; gap: 14px; }
-  .map-preview-access { margin-left: 0; }
-  .map-preview-foot { align-items: stretch; }
-  .ig-preview-layout { grid-template-columns: minmax(0,1fr); }
-  .ig-profile-card { min-height: 265px; }
-  .ig-embed-stage { min-height: 270px; }
-  .faq-chat { gap: 19px; }
-  .faq-pair { padding-bottom: 19px; }
-  .chat-bubble { font-size: .91rem; line-height: 1.8; }
-  .footer-inner { justify-content: center; }
-  .footer-copy { flex: 1 1 100%; order: 2; }
-}
-@media (max-width: 560px) {
-  .card-grid { grid-template-columns: minmax(0,1fr); }
-  .features-grid { grid-template-columns: minmax(0,1fr); }
-  .feature-card { padding: 22px 20px; }
-  .feat-icon { margin-bottom: 12px; }
-  .about-card { padding: 22px 20px; }
-  .about-num { width: 44px; height: 39px; font-size: 1.45rem; margin-bottom: 13px; }
-  .act-icon, .feat-icon { width: 46px; height: 46px; border-radius: 13px; }
-  .map-preview-foot .btn { width: 100%; }
-  .map-preview-head { gap: 5px; }
-  .map-preview-access { margin-left: 23px; }
-  .voice-text { font-size: .93rem; }
-  .fj-cc { grid-template-columns: minmax(58px, 66px) minmax(0,1fr); gap: 12px; padding: 16px 14px; }
-  .fj-month-number { font-size: clamp(1.65rem, 6.8vw, 2.1rem); }
-  .fj-month-en { font-size: .69rem; }
-  .fj-event { padding-left: 11px; }
-  .fj-event-en { font-size: .67rem; letter-spacing: .045em; }
-  .chat-avatar { width: 30px; height: 30px; }
-  .faq-row { gap: 8px; }
-  .chat-bubble { max-width: calc(100% - 43px); padding: 11px 13px; }
-  .ig-preview-mark { width: 41px; height: 41px; }
-  .ig-preview-head { gap: 9px; }
-  .ig-preview-head h3 { font-size: 1rem; }
-  .ig-preview-kicker { font-size: .65rem; }
-  .ig-live-badge { padding: 5px 7px; font-size: .65rem; gap: 5px; }
-  .fab { min-height: 44px; padding: 8px 15px; font-size: .82rem; }
-}
-@media (max-width: 360px) {
-  .voices-controls { gap: 2px; }
-  .brand-word { font-size: 1.85rem; }
-  .ig-preview-head { flex-wrap: wrap; }
-  .ig-live-badge { margin-left: 0; }
-  .hero-sub { font-size: .78rem; }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .hero { min-height: 0; padding-top: 34px; padding-bottom: 25px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .card-hover:hover, .ig-profile-card:hover, .btn:hover { transform: none; }
-  #heroCanvas { display: none; }
-}
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  </style>
+</style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-<symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-<symbol id="ico-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-<symbol id="ico-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-<symbol id="ico-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-<symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
-<symbol id="ico-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
-<symbol id="ico-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
-<symbol id="ico-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-<symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
-<symbol id="ico-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 7.5 3.5 4 3.5-4M12 11.5v5M9 12.5h6M9 14.5h6"/></symbol>
-<symbol id="ico-tennis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M4 6.8c6 2 6 8.4 0 10.4M20 6.8c-6 2-6 8.4 0 10.4"/></symbol>
-<symbol id="ico-bolt" viewBox="0 0 24 24"><path d="m13 2-10 12h8l-1 8 11-12h-8l1-8Z"/></symbol>
-<symbol id="ico-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.7"/></symbol>
-<symbol id="ico-heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6l8.5 8 8.5-8a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
-<symbol id="ico-star" viewBox="0 0 24 24"><path d="m12 2 3 6.1 6.8 1-4.9 4.8 1.1 6.8-6-3.2-6 3.2 1.1-6.8-4.9-4.8 6.8-1L12 2Z"/></symbol>
-<symbol id="ico-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-width="2.8"/></symbol>
+<div id="prog"></div>
+<div id="loader">
+<div class="loader-ball"></div>
+<div class="loader-logo">FIJI</div>
+<div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+<div class="loader-txt">LOADING...</div>
+</div>
+<a class="fab" id="fab" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener"><div class="fab-dot"></div>Instagramを見る</a>
+<div class="drw-ov" id="drwOv" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+<a href="#about" onclick="closeDrawer()">FIJIとは</a>
+<a href="#activity" onclick="closeDrawer()">活動</a>
+<a href="#features" onclick="closeDrawer()">魅力</a>
+<a href="#voices" onclick="closeDrawer()">メンバーの声</a>
+<a href="#events" onclick="closeDrawer()">イベント</a>
+<a href="#faq" onclick="closeDrawer()">FAQ</a>
+<a href="#sns" onclick="closeDrawer()">SNS</a>
+</div>
+<nav>
+<div class="nav-logo">FIJI</div>
+<ul class="nav-links">
+<li><a href="#about">FIJIとは</a></li><li><a href="#activity">活動</a></li>
+<li><a href="#features">魅力</a></li><li><a href="#voices">メンバーの声</a></li>
+<li><a href="#events">イベント</a></li>
+<li><a href="#faq">FAQ</a></li><li><a href="#sns">SNS</a></li>
+</ul>
+<button class="hamburger" id="hbg" type="button" aria-label="メニューを開閉" aria-controls="drawer" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+</nav>
+<div id="floatToc" style="position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:450;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity 0.4s">
+<div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border:1.5px solid #bee8d0;border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px" id="tocInner">
+<div style="font-size:0.5rem;font-weight:700;letter-spacing:3px;color:#3d6b52;text-align:center;margin-bottom:4px;opacity:0.5">TOC</div>
+</div>
+</div>
+<div class="hero">
+<canvas id="heroCanvas"></canvas>
+<svg class="court-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+<rect x="120" y="100" width="1160" height="700" stroke-width="3"/>
+<line x1="700" y1="100" x2="700" y2="800" stroke-width="3"/>
+<line x1="120" y1="450" x2="1280" y2="450" stroke-width="3"/>
+<line x1="120" y1="240" x2="1280" y2="240" stroke-width="3"/>
+<line x1="120" y1="660" x2="1280" y2="660" stroke-width="3"/>
+<line x1="310" y1="240" x2="310" y2="660" stroke-width="3"/>
+<line x1="1090" y1="240" x2="1090" y2="660" stroke-width="3"/>
+<circle cx="700" cy="450" r="50" stroke-width="3"/>
 </svg>
-  <a class="skip-link" href="#main">本文へスキップ</a>
+<div class="bg-orb orb-a" data-spd="0.06"></div>
+<div class="bg-orb orb-b" data-spd="0.04"></div>
+<div class="bg-orb orb-c" data-spd="0.09"></div>
+<div class="hero-dots"></div>
+<div class="hero-content">
+<div class="hero-tag">國學院大學 公認テニスサークル</div>
+<div class="glitch-wrap"><div class="glitch" id="glitch">FIJI</div></div>
+<div class="hero-sub">TENNIS CIRCLE &nbsp;/&nbsp; KOKUGAKUIN UNIVERSITY</div>
+<div class="hero-desc">
+<span class="hd-line">FIJIは國學院大學で唯一、硬式と軟式の両方を<br>楽しむことができる公認テニスサークルです！</span>
+<span class="hd-line">テニス初心者から経験者まで約130名が在籍し<br>みんなで「楽しく」活動しています！</span>
+<span class="hd-line">BBQやスノボ旅行など毎月のイベントも全力で<br>楽しめるのが「FIJI」の特徴です。</span>
+<span class="hd-line">私たちと一緒に大学生活の最高の思い出を作りませんか？</span>
+</div>
+<div class="hero-badges">
+<div class="badge">硬式・軟式</div><div class="badge">創設50年以上</div>
+<div class="badge">公認サークル</div><div class="badge">約130名</div>
+</div>
+<a class="hero-line-btn" href="#activity">活動を見る</a>
+<div class="hero-scroll"><span>SCROLL</span><div class="scroll-track"><div class="scroll-thumb"></div></div></div>
+</div>
+</div>
+<div class="cdiv cdiv-b"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="var(--off)"/></svg></div>
+<div id="about" class="section">
+<div class="sec-label reveal">ABOUT FIJI</div>
+<div class="sec-title reveal">FIJIとは？</div>
+<div class="sec-lead reveal">テニスも、日常も、全力で楽しむ。それがFIJIのスタイルです。</div>
+<div class="about-grid">
+<div class="about-card reveal"><div class="about-num">01</div><div class="about-title">唯一の公認テニスサークル</div><div class="about-text">國學院大學で硬式・軟式の両方を楽しめる、唯一の公認サークルです。どんなスタイルでも、あなたの「テニスがしたい」に応えます。</div></div>
+<div class="about-card reveal d1"><div class="about-num">02</div><div class="about-title">50年以上の歴史と伝統</div><div class="about-text">創設から半世紀以上。先輩から受け継がれてきた温かいサークル文化と、長年積み重ねた絆がFIJIの誇りです。</div></div>
+<div class="about-card reveal d2"><div class="about-num">03</div><div class="about-title">初心者から経験者まで大歓迎</div><div class="about-text">「テニスを触ったことがない」という方も安心。経験豊富な先輩がラケットの持ち方から丁寧に指導します。</div></div>
+<div class="about-card reveal d3"><div class="about-num">04</div><div class="about-title">オン・オフのメリハリが明確</div><div class="about-text">コートでは真剣に、イベントでは全力で楽しむ。テニス仲間だけでなく、生涯の友人に出会える場所です。</div></div>
+</div>
+</div>
+<div class="cdiv cdiv-c"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,70 1080,10 1440,50 L1440,80 L0,80 Z" fill="var(--gd)"/><path d="M0,20 C360,70 1080,10 1440,50 L1440,80 L0,80 Z" fill="url(#wgrad)" opacity="0.5"/><defs><linearGradient id="wgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#1aab57"/><stop offset="100%" stop-color="#23c165"/></linearGradient></defs></svg></div>
+<div class="stats-bg">
+<div class="stats-inner">
+<div class="stats-label reveal">NUMBERS</div>
+<div class="stats-title reveal">FIJIの数字</div>
+<div class="stats-grid">
+<div class="stat-card reveal-scale">
+<span class="stat-num"><span class="cnt" data-t="130">0</span><span class="stat-unit">名</span></span>
+<div class="stat-label">TOTAL MEMBERS</div>
+<div class="stats-mini-bar"><div class="stats-mini-fill" data-w="100"></div></div>
+</div>
+<div class="stat-card reveal-scale d1">
+<span class="stat-num"><span class="cnt" data-t="12">0</span><span class="stat-unit">+</span></span>
+<div class="stat-label">EVENTS / YEAR</div>
+<div class="stats-mini-bar"><div class="stats-mini-fill" data-w="100"></div></div>
+</div>
+<div class="stat-card reveal-scale d2">
+<span class="stat-num"><span class="cnt" data-t="5">0</span><span class="stat-unit">：</span><span class="cnt" data-t="5">0</span></span>
+<div class="stat-label">MALE : FEMALE</div>
+<div class="stats-mini-bar"><div class="stats-mini-fill" data-w="50"></div></div>
+</div>
+<div class="stat-card reveal-scale d3">
+<span class="stat-num"><span class="cnt" data-t="50">0</span><span class="stat-unit">+年</span></span>
+<div class="stat-label">EST. 1972</div>
+<div class="stats-mini-bar"><div class="stats-mini-fill" data-w="54"></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-b"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="var(--off)"/></svg></div>
+<div id="activity" class="section">
+<div class="sec-label reveal">ACTIVITY</div>
+<div class="sec-title reveal">活動について</div>
+<div class="sec-lead reveal">自分のペースで参加できる、無理のない活動スタイルです。</div>
+<div class="activity-grid">
+<div class="activity-card reveal"><div class="act-icon">P</div><div><h3>活動場所</h3><p><strong>國學院大學 相模原グラウンド テニスコート</strong><br>JR横浜線「淵野辺駅」から徒歩10分。</p></div></div>
+<div class="activity-card reveal d1"><div class="act-icon">T</div><div><h3>活動時間</h3><p><strong>10:00 ～ 17:00</strong>（昼休憩約1時間）<br><strong>途中参加・早退OK</strong></p></div></div>
+<div class="activity-card reveal d2"><div class="act-icon">S</div><div><h3>活動頻度</h3><p>週1回程度。毎月末に<strong>翌月分をLINEで共有</strong>。</p></div></div>
+<div class="activity-card reveal d3"><div class="act-icon">F</div><div><h3>会費</h3><p><strong>5,000円 / 半年</strong>（7月・12月徴収）</p></div></div>
+</div>
+<div class="map-preview-card reveal" style="margin-top:32px;border-radius:20px;overflow:hidden;border:2px solid var(--bdr);box-shadow:var(--sh);max-width:100%">
+<div class="map-preview-head" style="background:var(--gp);padding:14px 24px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--bdr);flex-wrap:wrap">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gd)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+<span style="font-size:0.82rem;font-weight:700;color:var(--gd);letter-spacing:1px">國學院大學 相模原グラウンド テニスコート</span>
+<span style="font-size:0.72rem;color:var(--sub);margin-left:auto;white-space:nowrap">JR横浜線「淵野辺駅」徒歩10分</span>
+</div>
+<div class="map-frame-wrap"><iframe class="map-iframe" src="https://maps.google.com/maps?q=35.5668864,139.4055599&amp;hl=ja&amp;z=19&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="國學院大學相模原グラウンド テニスコートの地図"></iframe></div>
+<div class="map-preview-foot" style="padding:13px 24px;display:flex;align-items:center;gap:12px;border-top:1.5px solid var(--bdr);flex-wrap:wrap">
+<div style="display:flex;gap:2px;align-items:center">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gd)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+<span style="font-size:0.78rem;color:var(--sub);font-weight:700;margin-left:4px">神奈川県相模原市中央区淵野辺本町5-10</span>
+</div>
+<a href="https://www.google.com/maps/search/國學院大學+相模原グラウンド+テニスコート/@35.5668864,139.4055599,19z" target="_blank" rel="noopener"
+style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--gd);color:white;font-size:0.75rem;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+Googleマップで開く
+</a>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-a"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="var(--gp)"/></svg></div>
+<div id="features" class="features-bg">
+<div class="features-inner">
+<div class="sec-label reveal">WHY FIJI</div>
+<div class="sec-title reveal">FIJIの<span>魅力</span></div>
+<div class="sec-lead reveal">「こんなに良いサークルは他にない」と自信を持って言えます。</div>
+<div class="features-grid">
+<div class="feature-card reveal"><div class="feat-bg-num">01</div><div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg></div><div class="feat-title">硬式・軟式どちらも楽しめる</div><div class="feat-text">國學院大學で唯一、両スタイルに対応。</div></div>
+<div class="feature-card reveal d1"><div class="feat-bg-num">02</div><div class="feat-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="feat-title">オン・オフの切り替えが明確</div><div class="feat-text">テニスは真剣に、イベントは全力で。</div></div>
+<div class="feature-card reveal d2"><div class="feat-bg-num">03</div><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="feat-title">学年を超えた仲の良さ</div><div class="feat-text">先輩・後輩の垣根がなくフラットな関係。</div></div>
+<div class="feature-card reveal d1"><div class="feat-bg-num">04</div><div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="feat-title">毎月イベントが盛りだくさん</div><div class="feat-text">合宿・BBQ・スノボ旅行など充実。</div></div>
+<div class="feature-card reveal d2"><div class="feat-bg-num">05</div><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="feat-title">思いやりのあるメンバー</div><div class="feat-text">優しく気配りのできる仲間ばかり。</div></div>
+<div class="feature-card reveal d3"><div class="feat-bg-num">+</div><div class="feat-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="feat-title">大学生活に、もうひとつの居場所</div><div class="feat-text">コートの内外で自然に集まれる仲間がいます。</div></div>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-b"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="var(--off)"/></svg></div>
+<div id="voices" class="voices-bg">
+<div class="voices-inner">
+<div class="sec-label reveal">MEMBER VOICES</div>
+<div class="sec-title reveal">メンバーの<span>声</span></div>
+<div class="sec-lead reveal">FIJIをもっとよく知るために、先輩たちの声を聞いてみましょう。</div>
+<div class="voices-hint reveal" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.68rem;font-weight:700;letter-spacing:2px;color:var(--sub);margin-bottom:20px;opacity:0.7">← スワイプで切り替え →</div>
+<div class="voices-scroll-wrap reveal">
+<div class="voices-scroll" id="voicesScroll">
+<div class="voice-card"><div class="voice-q">"</div><div class="voice-text">テニス未経験で入りましたが、先輩が優しく教えてくれてすぐに楽しくなりました。サークルの雰囲気がとても温かく、本当に入ってよかったです。</div><div class="voice-author"><div class="v-avatar" style="background:var(--gl)">F</div><div><div class="v-name">Fさん（3年生・女子）</div><div class="v-role">テニス歴：FIJIでスタート</div></div></div></div>
+<div class="voice-card"><div class="voice-q">"</div><div class="voice-text">軟式出身なので最初は硬式が心配でしたが、すぐ慣れました。先輩後輩関係なくみんな仲良くて、毎回の活動が楽しみになっています。</div><div class="voice-author"><div class="v-avatar" style="background:#ffe0b2">I</div><div><div class="v-name">Iさん（3年生・男子）</div><div class="v-role">テニス歴：中学から軟式経験あり</div></div></div></div>
+<div class="voice-card"><div class="voice-q">"</div><div class="voice-text">イベントが毎月あって、大学生活がとても充実しています。スノボ旅行は特に最高でした。勉強の息抜きにも最適なサークルです。</div><div class="voice-author"><div class="v-avatar" style="background:#f8bbd0">J</div><div><div class="v-name">Iさん（2年生・女子）</div><div class="v-role">イベントをきっかけに参加</div></div></div></div>
+<div class="voice-card"><div class="voice-q">"</div><div class="voice-text">テニス以外のイベントも充実していて、サークルの仲間と過ごす時間がとても楽しいです。勉強との両立もしやすく、入ってよかったと思っています。</div><div class="voice-author"><div class="v-avatar" style="background:#c8e6c9">I</div><div><div class="v-name">Iさん（2年生・男子）</div><div class="v-role">テニス歴：高校から硬式経験あり</div></div></div></div>
+</div>
+<div class="voices-dots" id="voicesDots" style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+<button class="v-dot active" style="width:8px;height:8px;border-radius:50%;background:var(--gd);border:none;cursor:pointer;padding:0;transform:scale(1.4)" onclick="goVoice(0)"></button>
+<button class="v-dot" style="width:8px;height:8px;border-radius:50%;background:var(--gl);border:none;cursor:pointer;padding:0" onclick="goVoice(1)"></button>
+<button class="v-dot" style="width:8px;height:8px;border-radius:50%;background:var(--gl);border:none;cursor:pointer;padding:0" onclick="goVoice(2)"></button>
+<button class="v-dot" style="width:8px;height:8px;border-radius:50%;background:var(--gl);border:none;cursor:pointer;padding:0" onclick="goVoice(3)"></button>
+</div>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-a"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="var(--gp)"/></svg></div>
+<div id="events" class="events-bg" style="position:relative;overflow:hidden;width:100%;box-sizing:border-box">
+<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(46,204,113,0.1) 1.5px,transparent 1.5px);background-size:44px 44px;pointer-events:none"></div>
+<div class="events-inner" style="position:relative;z-index:1">
+<div class="sec-label reveal">ANNUAL EVENTS</div>
+<div class="sec-title reveal">年間<span>スケジュール</span></div>
+<div class="sec-lead reveal">スクロールして各月のイベントを確認できます</div>
+<div class="event-layout" style="margin-top:24px;">
+<div id="fjNavPanel" style="width:160px;flex-shrink:0;position:sticky;top:88px;align-self:flex-start;border-right:2px solid var(--bdr)">
+<div id="fjNavTrack" style="position:relative">
+<div id="fjIndicator" style="position:absolute;left:-2px;top:0;width:4px;height:52px;background:var(--gd);border-radius:0 3px 3px 0;transition:top 0.38s cubic-bezier(0.22,1,0.36,1),height 0.38s cubic-bezier(0.22,1,0.36,1);box-shadow:2px 0 14px rgba(26,171,87,0.3)"></div>
+<div id="fjNavList"></div>
+</div>
+</div>
+<div style="flex:1;min-width:0;">
+<div id="fjContentList"></div>
+</div>
+</div>
+<p style="margin-top:24px;font-size:0.72rem;color:var(--sub);font-weight:700;letter-spacing:1px;opacity:0.4">※ 日程は変更の可能性があります。</p>
+</div>
+</div>
+<script>
+(function(){
+var MONTHS=[
+{m:'4月',l:'APR',e:'新歓コンパ',s:'WELCOMING PARTY',sp:true},
+{m:'5月',l:'MAY',e:'新歓合宿',s:'TRAINING CAMP',sp:true},
+{m:'6月',l:'JUN',e:'BBQ',s:'BARBECUE',sp:true},
+{m:'7月',l:'JUL',e:'前期FIJI杯',s:'FIJI CUP I',sp:false},
+{m:'8月',l:'AUG',e:'夏合宿',s:'SUMMER CAMP',sp:false},
+{m:'9月',l:'SEP',e:'運動会',s:'SPORTS DAY',sp:false},
+{m:'10月',l:'OCT',e:'ハロウィンパーティー',s:'HALLOWEEN PARTY',sp:false},
+{m:'11月',l:'NOV',e:'若木祭',s:'WAKAGI FESTIVAL',sp:false},
+{m:'12月',l:'DEC',e:'クリスマス会・忘年会',s:'XMAS & YEAR-END',sp:false},
+{m:'1月',l:'JAN',e:'後期FIJI杯',s:'FIJI CUP II',sp:false},
+{m:'2月',l:'FEB',e:'スノボ旅行',s:'SNOWBOARD TRIP',sp:false},
+{m:'3月',l:'MAR',e:'春合宿',s:'SPRING CAMP',sp:false}
+];
+var navList=document.getElementById('fjNavList');
+var contentList=document.getElementById('fjContentList');
+var indicator=document.getElementById('fjIndicator');
+var cur=-1;
+MONTHS.forEach(function(d,i){
+var ni=document.createElement('div');
+ni.dataset.i=i;
+ni.style.cssText='padding:11px 0 11px 16px;cursor:pointer;transition:background 0.28s;border-radius:0 12px 12px 0;margin-right:2px';
+ni.innerHTML='<div class="fj-mn" style="font-family:\'Fredoka One\',cursive;font-size:1.05rem;color:#3d6b52;line-height:1;transition:color 0.3s,font-size 0.3s">'+d.m+'</div>'
++'<div class="fj-lb" style="font-size:0.44rem;letter-spacing:3px;font-weight:700;color:#bee8d0;margin-top:2px;transition:color 0.3s">'+d.l+'</div>';
+ni.addEventListener('click',function(){fjScrollTo(i);});
+ni.addEventListener('mouseover',function(){if(cur!==i)this.style.background='rgba(46,204,113,0.05)';});
+ni.addEventListener('mouseout',function(){if(cur!==i)this.style.background='none';});
+navList.appendChild(ni);
+var cc=document.createElement('div');
+cc.id='fjM'+i;
+cc.dataset.i=i;
+cc.className='fj-cc';
+cc.style.cssText='border-bottom:1.5px solid #bee8d0;opacity:0;transform:translateY(28px); transition:opacity 0.55s, transform 0.55s;';
+cc.innerHTML=
+'<div style="display:flex;align-items:flex-start;">'
++'<div style="min-width:80px;text-align:right">'
++'<div style="font-family:\'Fredoka One\',cursive;font-size:3rem;color:#1aab57;line-height:1">'+d.m+'</div>'
++'<div style="font-size:0.5rem;font-weight:700;letter-spacing:4px;color:#3d6b52;opacity:0.35;margin-top:4px">'+d.l+'</div>'
++'</div>'
++'<div style="flex:1;border-left:3px solid '+(d.sp?'#1aab57':'#d4f5e3')+';padding-top:4px">'
 
-  <header class="site-header" id="siteHeader">
-    <div id="prog" aria-hidden="true"></div>
-    <nav class="nav-inner inner" aria-label="メインナビゲーション">
-      <a class="nav-logo" href="#top" aria-label="FIJI トップへ"><span class="brand-word" aria-hidden="true">FIJI</span><span class="brand-dot" aria-hidden="true"></span></a>
-      <ul class="nav-links">
-        <li><a href="#about">FIJIとは</a></li>
-        <li><a href="#activity">活動</a></li>
-        <li><a href="#features">魅力</a></li>
-        <li><a href="#voices">メンバーの声</a></li>
-        <li><a href="#events">イベント</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#sns">SNS</a></li>
-      </ul>
-      <button class="hamburger icon-btn" id="hbg" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-menu"></use></svg></button>
-    </nav>
-  </header>
-  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
-    <div class="drawer-head">
-      <span id="drawer-title" class="brand-word">FIJI</span>
-      <button type="button" class="icon-btn" id="drawerClose" aria-label="メニューを閉じる"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-close"></use></svg></button>
-    </div>
-    <nav aria-label="モバイルメニュー"><ul class="drawer-links">
-      <li><a href="#about">FIJIとは<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#activity">活動<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#features">魅力<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#voices">メンバーの声<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#events">イベント<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#faq">FAQ<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-      <li><a href="#sns">SNS<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></li>
-    </ul></nav>
-    <a class="btn" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-instagram"></use></svg>公式Instagram<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></a>
-  </dialog>
-  <nav id="floatToc" aria-label="ページ内目次">
-    <p class="toc-label" aria-hidden="true">TOC</p>
-    <a class="toc-link" href="#about" aria-label="FIJIとは"><span aria-hidden="true">FIJIとは</span></a>
-    <a class="toc-link" href="#activity" aria-label="活動"><span aria-hidden="true">活動</span></a>
-    <a class="toc-link" href="#features" aria-label="魅力"><span aria-hidden="true">魅力</span></a>
-    <a class="toc-link" href="#voices" aria-label="メンバーの声"><span aria-hidden="true">メンバーの声</span></a>
-    <a class="toc-link" href="#events" aria-label="イベント"><span aria-hidden="true">イベント</span></a>
-    <a class="toc-link" href="#faq" aria-label="FAQ"><span aria-hidden="true">FAQ</span></a>
-    <a class="toc-link" href="#sns" aria-label="SNS"><span aria-hidden="true">SNS</span></a>
-  </nav>
-  <a class="fab btn" id="fab" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer" aria-label="Instagramを見る（新しいタブ）"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-instagram"></use></svg>Instagramを見る</a>
-
-  <main id="main" tabindex="-1">
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <svg class="court-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="120" y="100" width="1160" height="700" rx="1"/>
-      <path d="M700 100V800M120 450H1280M120 240H1280M120 660H1280M310 240V660M1090 240V660"/>
-      <circle cx="700" cy="450" r="50"/>
-    </svg>
-    <div class="hero-orb" aria-hidden="true"></div><div class="hero-orb hero-orb--yellow" aria-hidden="true"></div>
-    <div class="hero-dots" aria-hidden="true"></div>
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-content">
-      <p class="hero-tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-tennis"></use></svg>國學院大學 公認テニスサークル</p>
-      <br aria-hidden="true">
-      <div class="glitch-wrap"><h1 class="glitch" id="hero-title">FIJI</h1><span class="hero-ball" aria-hidden="true"></span></div>
-      <p class="hero-sub">TENNIS CIRCLE / KOKUGAKUIN UNIVERSITY</p>
-      <div class="hero-desc">
-        <p>FIJIは國學院大學で唯一、<strong>硬式と軟式の両方</strong>を楽しむことができる公認テニスサークルです！</p>
-        <p>テニス初心者から経験者まで<strong>約130名</strong>が在籍しみんなで「楽しく」活動しています！</p>
-        <p>BBQやスノボ旅行など毎月のイベントも全力で楽しめるのが「FIJI」の特徴です。</p>
-        <p><strong>私たちと一緒に大学生活の最高の思い出を作りませんか？</strong></p>
-      </div>
-      <ul class="hero-badges">
-        <li class="badge">硬式・軟式</li>
-        <li class="badge">創設50年以上</li>
-        <li class="badge">公認サークル</li>
-        <li class="badge">約130名</li>
-      </ul>
-      <div class="hero-actions"><a class="hero-line-btn btn" href="#activity">活動を見る<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-down"></use></svg></a></div>
-      <a class="hero-scroll" href="#about" aria-label="FIJIとは？へ移動"><span class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></span>SCROLL</a>
-    </div>
-  </section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--pale);--to:var(--paper)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section" id="about" aria-labelledby="about-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">ABOUT FIJI</p>
-      <h2 class="sec-title reveal" id="about-title">FIJIとは？</h2><p class="sec-lead reveal">テニスも、日常も、全力で楽しむ。それがFIJIのスタイルです。</p>
-    </header>
-    <div class="about-grid card-grid">
-      <article class="about-card surface card-hover reveal d0">
-        <span class="about-num" aria-hidden="true">01</span>
-        <h3 class="about-title">唯一の公認テニスサークル</h3>
-        <p class="about-text">國學院大學で硬式・軟式の両方を楽しめる、唯一の公認サークルです。どんなスタイルでも、あなたの「テニスがしたい」に応えます。</p>
-      </article>
-      <article class="about-card surface card-hover reveal d1">
-        <span class="about-num" aria-hidden="true">02</span>
-        <h3 class="about-title">50年以上の歴史と伝統</h3>
-        <p class="about-text">創設から半世紀以上。先輩から受け継がれてきた温かいサークル文化と、長年積み重ねた絆がFIJIの誇りです。</p>
-      </article>
-      <article class="about-card surface card-hover reveal d2">
-        <span class="about-num" aria-hidden="true">03</span>
-        <h3 class="about-title">初心者から経験者まで大歓迎</h3>
-        <p class="about-text">「テニスを触ったことがない」という方も安心。経験豊富な先輩がラケットの持ち方から丁寧に指導します。</p>
-      </article>
-      <article class="about-card surface card-hover reveal d3">
-        <span class="about-num" aria-hidden="true">04</span>
-        <h3 class="about-title">オン・オフのメリハリが明確</h3>
-        <p class="about-text">コートでは真剣に、イベントでは全力で楽しむ。テニス仲間だけでなく、生涯の友人に出会える場所です。</p>
-      </article>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--paper);--to:var(--green-dark)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section stats-bg" id="numbers" aria-labelledby="numbers-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">NUMBERS</p>
-      <h2 class="sec-title reveal" id="numbers-title">FIJIの数字</h2>
-    </header>
-    <div class="stats-grid">
-      <article class="stat-card reveal d0">
-        <span class="sr-only">約130名</span>
-        <span class="stat-num" aria-hidden="true"><span class="cnt" data-t="130">130</span><span class="stat-unit">名</span></span>
-        <p class="stat-label">会員数</p><p class="stat-en">TOTAL MEMBERS</p>
-        <div class="stats-mini-bar" aria-hidden="true"><div class="stats-mini-fill" style="--fill:1"></div></div>
-      </article>
-      <article class="stat-card reveal d1">
-        <span class="sr-only">12以上</span>
-        <span class="stat-num" aria-hidden="true"><span class="cnt" data-t="12">12</span><span class="stat-unit">+</span></span>
-        <p class="stat-label">年間イベント</p><p class="stat-en">EVENTS / YEAR</p>
-        <div class="stats-mini-bar" aria-hidden="true"><div class="stats-mini-fill" style="--fill:1"></div></div>
-      </article>
-      <article class="stat-card reveal d2">
-        <span class="sr-only">5対5</span>
-        <span class="stat-num" aria-hidden="true"><span class="cnt" data-t="5">5</span><span class="stat-unit">:</span><span class="cnt" data-t="5">5</span></span>
-        <p class="stat-label">男女比</p><p class="stat-en">MALE : FEMALE</p>
-        <div class="stats-mini-bar" aria-hidden="true"><div class="stats-mini-fill" style="--fill:0.5"></div></div>
-      </article>
-      <article class="stat-card reveal d3">
-        <span class="sr-only">50年以上</span>
-        <span class="stat-num" aria-hidden="true"><span class="cnt" data-t="50">50</span><span class="stat-unit">+年</span></span>
-        <p class="stat-label">創設から</p><p class="stat-en">EST. 1972</p>
-        <div class="stats-mini-bar" aria-hidden="true"><div class="stats-mini-fill" style="--fill:0.54"></div></div>
-      </article>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--green-dark);--to:var(--paper)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section" id="activity" aria-labelledby="activity-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">ACTIVITY</p>
-      <h2 class="sec-title reveal" id="activity-title">活動について</h2><p class="sec-lead reveal">自分のペースで参加できる、無理のない活動スタイルです。</p>
-    </header>
-    <div class="activity-grid card-grid">
-      <article class="activity-card surface card-hover reveal d0">
-        <div class="act-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-pin"></use></svg></div>
-        <div><h3>活動場所</h3><p><strong>國學院大學 相模原グラウンド テニスコート</strong><br>JR横浜線「淵野辺駅」から徒歩10分。</p></div>
-      </article>
-      <article class="activity-card surface card-hover reveal d1">
-        <div class="act-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-clock"></use></svg></div>
-        <div><h3>活動時間</h3><p><strong>10:00 ～ 17:00</strong>（昼休憩約1時間）<br><strong>途中参加・早退OK</strong></p></div>
-      </article>
-      <article class="activity-card surface card-hover reveal d2">
-        <div class="act-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-calendar"></use></svg></div>
-        <div><h3>活動頻度</h3><p>週1回程度。毎月末に<strong>翌月分をLINEで共有</strong>。</p></div>
-      </article>
-      <article class="activity-card surface card-hover reveal d3">
-        <div class="act-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-yen"></use></svg></div>
-        <div><h3>会費</h3><p><strong>5,000円 / 半年</strong>（7月・12月徴収）</p></div>
-      </article>
-    </div>
-    <div class="map-preview-card surface reveal">
-      <div class="map-preview-head">
-        <span class="map-preview-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-pin"></use></svg>國學院大學 相模原グラウンド テニスコート</span>
-        <span class="map-preview-access">JR横浜線「淵野辺駅」徒歩10分</span>
-      </div>
-      <div class="map-frame-wrap">
-        <iframe class="map-iframe" src="https://maps.google.com/maps?q=35.5668864,139.4055599&amp;hl=ja&amp;z=19&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="國學院大學相模原グラウンド テニスコートの地図"></iframe>
-      </div>
-      <div class="map-preview-foot">
-        <p class="map-address"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-pin"></use></svg>神奈川県相模原市中央区淵野辺本町5-10</p>
-        <a class="btn btn--outline" href="https://www.google.com/maps/search/國學院大學+相模原グラウンド+テニスコート/@35.5668864,139.4055599,19z" target="_blank" rel="noopener noreferrer">Googleマップで開く<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></a>
-      </div>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--paper);--to:var(--pale)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section section--mint" id="features" aria-labelledby="features-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">WHY FIJI</p>
-      <h2 class="sec-title reveal" id="features-title">FIJIの<span>魅力</span></h2><p class="sec-lead reveal">「こんなに良いサークルは他にない」と自信を持って言えます。</p>
-    </header>
-    <div class="features-grid card-grid">
-      <article class="feature-card surface card-hover reveal d0">
-        <span class="feat-bg-num" aria-hidden="true">01</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-tennis"></use></svg></div>
-        <h3 class="feat-title">硬式・軟式どちらも楽しめる</h3>
-        <p class="feat-text">國學院大學で唯一、両スタイルに対応。</p>
-      </article>
-      <article class="feature-card surface card-hover reveal d1">
-        <span class="feat-bg-num" aria-hidden="true">02</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-bolt"></use></svg></div>
-        <h3 class="feat-title">オン・オフの切り替えが明確</h3>
-        <p class="feat-text">テニスは真剣に、イベントは全力で。</p>
-      </article>
-      <article class="feature-card surface card-hover reveal d2">
-        <span class="feat-bg-num" aria-hidden="true">03</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-users"></use></svg></div>
-        <h3 class="feat-title">学年を超えた仲の良さ</h3>
-        <p class="feat-text">先輩・後輩の垣根がなくフラットな関係。</p>
-      </article>
-      <article class="feature-card surface card-hover reveal d0">
-        <span class="feat-bg-num" aria-hidden="true">04</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-calendar"></use></svg></div>
-        <h3 class="feat-title">毎月イベントが盛りだくさん</h3>
-        <p class="feat-text">合宿・BBQ・スノボ旅行など充実。</p>
-      </article>
-      <article class="feature-card surface card-hover reveal d1">
-        <span class="feat-bg-num" aria-hidden="true">05</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-heart"></use></svg></div>
-        <h3 class="feat-title">思いやりのあるメンバー</h3>
-        <p class="feat-text">優しく気配りのできる仲間ばかり。</p>
-      </article>
-      <article class="feature-card surface card-hover reveal d2">
-        <span class="feat-bg-num" aria-hidden="true">+</span>
-        <div class="feat-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg></div>
-        <h3 class="feat-title">大学生活に、もうひとつの居場所</h3>
-        <p class="feat-text">コートの内外で自然に集まれる仲間がいます。</p>
-      </article>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--pale);--to:var(--paper)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section" id="voices" aria-labelledby="voices-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">MEMBER VOICES</p>
-      <h2 class="sec-title reveal" id="voices-title">メンバーの<span>声</span></h2><p class="sec-lead reveal">FIJIをもっとよく知るために、先輩たちの声を聞いてみましょう。</p>
-    </header>
-    <p class="voices-hint reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-left"></use></svg>横にスワイプ・スクロールで切り替え<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></p>
-    <div class="voices-scroll-wrap reveal">
-      <div class="voices-scroll" id="voicesScroll" role="region" aria-label="メンバーの声のスライド" tabindex="0">
-        <article class="voice-card surface" aria-label="1件目 / 4件" data-index="0">
-          <div class="voice-q" aria-hidden="true">“</div>
-          <blockquote class="voice-text">テニス未経験で入りましたが、先輩が優しく教えてくれてすぐに楽しくなりました。サークルの雰囲気がとても温かく、本当に入ってよかったです。</blockquote>
-          <div class="voice-author">
-            <div class="v-avatar" aria-hidden="true">F</div>
-            <div><p class="v-name">Fさん（3年生・女子）</p><p class="v-role">テニス歴：FIJIでスタート</p></div>
-          </div>
-        </article>
-        <article class="voice-card surface" aria-label="2件目 / 4件" data-index="1">
-          <div class="voice-q" aria-hidden="true">“</div>
-          <blockquote class="voice-text">軟式出身なので最初は硬式が心配でしたが、すぐ慣れました。先輩後輩関係なくみんな仲良くて、毎回の活動が楽しみになっています。</blockquote>
-          <div class="voice-author">
-            <div class="v-avatar v-avatar--orange" aria-hidden="true">I</div>
-            <div><p class="v-name">Iさん（3年生・男子）</p><p class="v-role">テニス歴：中学から軟式経験あり</p></div>
-          </div>
-        </article>
-        <article class="voice-card surface" aria-label="3件目 / 4件" data-index="2">
-          <div class="voice-q" aria-hidden="true">“</div>
-          <blockquote class="voice-text">イベントが毎月あって、大学生活がとても充実しています。スノボ旅行は特に最高でした。勉強の息抜きにも最適なサークルです。</blockquote>
-          <div class="voice-author">
-            <div class="v-avatar v-avatar--pink" aria-hidden="true">I</div>
-            <div><p class="v-name">Iさん（2年生・女子）</p><p class="v-role">イベントをきっかけに参加</p></div>
-          </div>
-        </article>
-        <article class="voice-card surface" aria-label="4件目 / 4件" data-index="3">
-          <div class="voice-q" aria-hidden="true">“</div>
-          <blockquote class="voice-text">テニス以外のイベントも充実していて、サークルの仲間と過ごす時間がとても楽しいです。勉強との両立もしやすく、入ってよかったと思っています。</blockquote>
-          <div class="voice-author">
-            <div class="v-avatar" aria-hidden="true">I</div>
-            <div><p class="v-name">Iさん（2年生・男子）</p><p class="v-role">テニス歴：高校から硬式経験あり</p></div>
-          </div>
-        </article>
-      </div>
-      <div id="voiceControls" hidden>
-        <div class="voices-controls">
-          <button class="icon-btn" type="button" id="voicePrev" aria-label="前のメンバーの声" aria-controls="voicesScroll"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-left"></use></svg></button>
-          <div class="voices-dots" id="voicesDots">
-          <button type="button" class="v-dot" data-voice="0" aria-pressed="true" aria-label="1件目の声を表示" aria-controls="voicesScroll"></button>
-          <button type="button" class="v-dot" data-voice="1" aria-pressed="false" aria-label="2件目の声を表示" aria-controls="voicesScroll"></button>
-          <button type="button" class="v-dot" data-voice="2" aria-pressed="false" aria-label="3件目の声を表示" aria-controls="voicesScroll"></button>
-          <button type="button" class="v-dot" data-voice="3" aria-pressed="false" aria-label="4件目の声を表示" aria-controls="voicesScroll"></button>
-          </div>
-          <button class="icon-btn" type="button" id="voiceNext" aria-label="次のメンバーの声" aria-controls="voicesScroll"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></button>
-        </div>
-        <p class="voice-status" id="voiceStatus" aria-live="polite" aria-atomic="true">01 / 04</p>
-      </div>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--paper);--to:var(--pale)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section section--mint events-bg" id="events" aria-labelledby="events-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">ANNUAL EVENTS</p>
-      <h2 class="sec-title reveal" id="events-title">年間<span>スケジュール</span></h2><p class="sec-lead reveal">スクロールして各月のイベントを確認できます</p>
-    </header>
-    <div class="event-layout">
-      <nav id="fjNavPanel" aria-label="年間スケジュール 月別ナビゲーション">
-        <ul id="fjNavList">
-          <li><a class="fj-nav-item" href="#fjM0"><span class="fj-mn">4月</span><span class="fj-lb">APR</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM1"><span class="fj-mn">5月</span><span class="fj-lb">MAY</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM2"><span class="fj-mn">6月</span><span class="fj-lb">JUN</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM3"><span class="fj-mn">7月</span><span class="fj-lb">JUL</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM4"><span class="fj-mn">8月</span><span class="fj-lb">AUG</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM5"><span class="fj-mn">9月</span><span class="fj-lb">SEP</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM6"><span class="fj-mn">10月</span><span class="fj-lb">OCT</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM7"><span class="fj-mn">11月</span><span class="fj-lb">NOV</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM8"><span class="fj-mn">12月</span><span class="fj-lb">DEC</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM9"><span class="fj-mn">1月</span><span class="fj-lb">JAN</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM10"><span class="fj-mn">2月</span><span class="fj-lb">FEB</span></a></li>
-          <li><a class="fj-nav-item" href="#fjM11"><span class="fj-mn">3月</span><span class="fj-lb">MAR</span></a></li>
-        </ul>
-      </nav>
-      <ol id="fjContentList">
-        <li class="fj-cc surface reveal special" id="fjM0">
-          <div class="fj-month"><div class="fj-month-number">4<span class="fj-month-unit">月</span></div><div class="fj-month-en">APR</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">新歓コンパ</h3><p class="fj-event-en">WELCOMING PARTY</p></div>
-        </li>
-        <li class="fj-cc surface reveal special" id="fjM1">
-          <div class="fj-month"><div class="fj-month-number">5<span class="fj-month-unit">月</span></div><div class="fj-month-en">MAY</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">新歓合宿</h3><p class="fj-event-en">TRAINING CAMP</p></div>
-        </li>
-        <li class="fj-cc surface reveal special" id="fjM2">
-          <div class="fj-month"><div class="fj-month-number">6<span class="fj-month-unit">月</span></div><div class="fj-month-en">JUN</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">BBQ</h3><p class="fj-event-en">BARBECUE</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM3">
-          <div class="fj-month"><div class="fj-month-number">7<span class="fj-month-unit">月</span></div><div class="fj-month-en">JUL</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">前期FIJI杯</h3><p class="fj-event-en">FIJI CUP I</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM4">
-          <div class="fj-month"><div class="fj-month-number">8<span class="fj-month-unit">月</span></div><div class="fj-month-en">AUG</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">夏合宿</h3><p class="fj-event-en">SUMMER CAMP</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM5">
-          <div class="fj-month"><div class="fj-month-number">9<span class="fj-month-unit">月</span></div><div class="fj-month-en">SEP</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">運動会</h3><p class="fj-event-en">SPORTS DAY</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM6">
-          <div class="fj-month"><div class="fj-month-number">10<span class="fj-month-unit">月</span></div><div class="fj-month-en">OCT</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">ハロウィンパーティー</h3><p class="fj-event-en">HALLOWEEN PARTY</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM7">
-          <div class="fj-month"><div class="fj-month-number">11<span class="fj-month-unit">月</span></div><div class="fj-month-en">NOV</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">若木祭</h3><p class="fj-event-en">WAKAGI FESTIVAL</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM8">
-          <div class="fj-month"><div class="fj-month-number">12<span class="fj-month-unit">月</span></div><div class="fj-month-en">DEC</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">クリスマス会・忘年会</h3><p class="fj-event-en">XMAS &amp; YEAR-END</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM9">
-          <div class="fj-month"><div class="fj-month-number">1<span class="fj-month-unit">月</span></div><div class="fj-month-en">JAN</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">後期FIJI杯</h3><p class="fj-event-en">FIJI CUP II</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM10">
-          <div class="fj-month"><div class="fj-month-number">2<span class="fj-month-unit">月</span></div><div class="fj-month-en">FEB</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">スノボ旅行</h3><p class="fj-event-en">SNOWBOARD TRIP</p></div>
-        </li>
-        <li class="fj-cc surface reveal" id="fjM11">
-          <div class="fj-month"><div class="fj-month-number">3<span class="fj-month-unit">月</span></div><div class="fj-month-en">MAR</div></div>
-          <div class="fj-event"><h3 class="fj-event-name">春合宿</h3><p class="fj-event-en">SPRING CAMP</p></div>
-        </li>
-      </ol>
-    </div>
-    <p class="event-note">※ 日程は変更の可能性があります。</p>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--pale);--to:var(--paper)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section" id="faq" aria-labelledby="faq-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">FAQ</p>
-      <h2 class="sec-title reveal" id="faq-title">よくある<span>質問</span></h2><p class="sec-lead reveal">気になることをまとめました。</p>
-    </header>
-    <div class="faq-chat">
-      <article class="faq-pair reveal" aria-labelledby="faq-q1">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q1">テニス未経験でも入れますか？</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">もちろんです！未経験の方も多く在籍しています。先輩がラケットの持ち方から丁寧に指導しますので、安心して参加してください。</p></div>
-      </article>
-      <article class="faq-pair reveal" aria-labelledby="faq-q2">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q2">硬式・軟式どちらか片方しか経験がないのですが大丈夫ですか？</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">全く問題ありません！どちらの経験でも活躍できます。両方体験するメンバーも多いですよ。</p></div>
-      </article>
-      <article class="faq-pair reveal" aria-labelledby="faq-q3">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q3">活動に毎回参加しないといけませんか？</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">参加は自由です。途中参加・早退もOK！授業やバイトの都合に合わせて無理なく活動できます。</p></div>
-      </article>
-      <article class="faq-pair reveal" aria-labelledby="faq-q4">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q4">ラケットを持っていないのですが大丈夫ですか？</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">試打会ではラケットを貸し出しています。手ぶらでOKです！購入を検討中の方には先輩がアドバイスします。</p></div>
-      </article>
-      <article class="faq-pair reveal" aria-labelledby="faq-q5">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q5">他のサークルと掛け持ちはできますか？</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">はい、掛け持ちのメンバーも多数います。週1回程度なので、他の活動と両立しやすい環境です。</p></div>
-      </article>
-      <article class="faq-pair reveal" aria-labelledby="faq-q6">
-        <div class="faq-row q-row"><span class="chat-avatar q-avatar" aria-hidden="true">Q</span><h3 class="chat-bubble q-bubble" id="faq-q6">男女比や雰囲気を教えてください。</h3></div>
-        <div class="faq-row"><span class="chat-avatar a-avatar" aria-hidden="true">F</span><p class="chat-bubble a-bubble">男女比は約5:5で、約130名全員が仲良し。学年問わずフラットな雰囲気で、先輩も気さくで話しかけやすいですよ！</p></div>
-      </article>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--paper);--to:var(--pale)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section section--mint" id="sns" aria-labelledby="sns-title"><div class="inner">
-    <header class="section-head">
-      <p class="sec-label reveal">SNS &amp; CONTACT</p>
-      <h2 class="sec-title reveal" id="sns-title">SNS・<span>お問い合わせ</span></h2><p class="sec-lead reveal">活動の様子やイベントの最新情報は公式Instagramで発信しています。お問い合わせもDMからお気軽にどうぞ。</p>
-    </header>
-    <div class="ig-live-panel reveal" id="instagramPreview">
-      <div class="ig-preview-head">
-        <div class="ig-preview-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-instagram"></use></svg></div>
-        <div><p class="ig-preview-kicker">INSTAGRAM PREVIEW</p><h3>FIJIの最新情報</h3></div>
-        <span class="ig-live-badge">OFFICIAL</span>
-      </div>
-      <div class="ig-preview-layout">
-        <div class="ig-embed-shell surface" id="igEmbedShell">
-          <div class="ig-embed-stage" id="igEmbedStage">
-            <div class="ig-embed-placeholder" id="igEmbedPlaceholder">
-              <div class="ig-preview-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-instagram"></use></svg></div>
-              <strong>@fijiofficial_1972</strong>
-              <p class="ig-status" id="igEmbedStatus" role="status">公式プロフィールはInstagramでもご覧いただけます。</p>
-              <span class="ig-load-meter" aria-hidden="true"></span>
-              <a class="btn btn--outline" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer">Instagramで開く<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></a>
-            </div>
-            <div class="ig-embed-host" id="igEmbedHost" hidden aria-hidden="true"></div>
-            <template id="igEmbedTemplate">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/fijiofficial_1972/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-                <a href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer">FIJIの公式Instagramを開く</a>
-              </blockquote>
-            </template>
-          </div>
-          <p class="ig-embed-foot">プレビューが表示されない場合は <a href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer">公式Instagramへ<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></a></p>
-        </div>
-        <a class="ig-profile-card" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer">
-          <p class="ig-profile-logo" aria-hidden="true">FI<span>J</span>I</p>
-          <p class="ig-profile-handle">@fijiofficial_1972</p>
-          <p class="ig-profile-desc">活動風景やイベントの様子を随時更新しています。フォローすると、FIJIの日常をもっと近くで見られます。</p>
-          <span class="ig-profile-cta">プロフィールを開く<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></span>
-        </a>
-      </div>
-      <p class="ig-preview-note">※ 公開プロフィールの公式埋め込みです。Instagram側の設定や通信環境により、プロフィールカード表示へ切り替わる場合があります。</p>
-    </div>
-  </div></section>
-  <div class="cdiv" aria-hidden="true" style="--from:var(--pale);--to:var(--green-dark)">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false"><path d="M0 14C230 14 370 42 610 35S1040 0 1440 23V48H0Z"/></svg>
-  </div>
-
-  <section class="section cta-section" id="contact" aria-labelledby="contact-title">
-    <div class="cta-ring" aria-hidden="true"></div><div class="cta-ring cta-ring--two" aria-hidden="true"></div>
-    <div class="cta-content inner reveal">
-      <p class="cta-tag">FIJI OFFICIAL</p>
-      <h2 class="cta-title" id="contact-title"><span>FIJIの日々を、</span><span>もっと近くに。</span></h2>
-      <p class="cta-text">普段の活動風景やイベントの様子は、<br>公式Instagramで随時発信しています。<br>最新のFIJIを、ぜひチェックしてください。</p>
-      <a class="btn btn--light cta-btn" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-instagram"></use></svg>Instagramを見る<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-external"></use></svg></a>
-    </div>
-  </section>
-  </main>
-
-  <footer class="site-footer"><div class="inner footer-inner">
-    <a class="footer-logo" href="#top" aria-label="FIJI トップへ"><span class="brand-word" aria-hidden="true">FIJI</span><span class="brand-dot" aria-hidden="true"></span></a>
-    <p class="footer-copy">© 國學院大學 テニス同好会 FIJI. ALL RIGHTS RESERVED.</p>
-    <a class="back-top" href="#top">ページ先頭へ<svg class="icon" aria-hidden="true" focusable="false"><use href="#ico-up"></use></svg></a>
-  </div></footer>
-  <script>
-(() => {
-  'use strict';
-
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = window.matchMedia('(max-width: 1050px)');
-  const listenMedia = (query, handler) => {
-    if (query.addEventListener) query.addEventListener('change', handler);
-    else if (query.addListener) query.addListener(handler);
-  };
-  const scrollBehavior = () => motion.matches ? 'auto' : 'smooth';
-  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
-
-  /* Mobile menu: native dialog keeps the background out of the keyboard focus order. */
-  const header = $('#siteHeader');
-  const drawer = $('#drawer');
-  const menuButton = $('#hbg');
-  const closeButton = $('#drawerClose');
-
-  if (drawer && typeof drawer.showModal === 'function') {
-    document.documentElement.classList.add('drawer-ready');
-    const syncClosed = () => {
-      document.body.classList.remove('drawer-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-    };
-    const closeDrawer = (restoreFocus = true) => {
-      if (drawer.open) drawer.close();
-      syncClosed();
-      if (restoreFocus && mobile.matches) menuButton.focus({preventScroll: true});
-    };
-
-    menuButton.addEventListener('click', () => {
-      if (drawer.open) return;
-      drawer.showModal();
-      document.body.classList.add('drawer-open');
-      menuButton.setAttribute('aria-expanded', 'true');
-      closeButton.focus({preventScroll: true});
-    });
-    closeButton.addEventListener('click', () => closeDrawer());
-    drawer.addEventListener('close', syncClosed);
-    drawer.addEventListener('click', event => {
-      if (event.target !== drawer) return;
-      const r = drawer.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right ||
-          event.clientY < r.top || event.clientY > r.bottom) closeDrawer();
-    });
-    $$('a[href^="#"]', drawer).forEach(link => {
-      link.addEventListener('click', () => {
-        const target = document.getElementById(link.hash.slice(1));
-        closeDrawer(false);
-        // Native anchor scrolling keeps hashes, history and shared deep links working.
-        if (target) {
-          target.setAttribute('tabindex', '-1');
-          requestAnimationFrame(() => target.focus({preventScroll: true}));
-        }
-      });
-    });
-    listenMedia(mobile, () => {
-      if (!mobile.matches && drawer.open) closeDrawer(false);
-    });
-  }
-
-  /* Navigation, page progress and event month indicator share one scroll update. */
-  const progress = $('#prog');
-  const floatToc = $('#floatToc');
-  const fab = $('#fab');
-  const pageLinks = $$('.nav-links a, .drawer-links a, #floatToc a');
-  const sections = $$('.nav-links a').map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
-  const monthList = $('#fjNavList');
-  const monthPanel = $('#fjNavPanel');
-  const monthLinks = $$('.fj-nav-item');
-  const monthRows = $$('#fjContentList .fj-cc');
-  const events = $('#events');
-  const sns = $('#sns');
-  let currentSection = null;
-  let currentMonth = -1;
-  let headerHeight = 70;
-  let pageFrame = 0;
-
-  function highlightSection(id) {
-    if (id === currentSection) return;
-    currentSection = id;
-    pageLinks.forEach(link => {
-      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  function highlightMonth(index) {
-    if (index === currentMonth || !monthLinks[index]) return;
-    currentMonth = index;
-    monthLinks.forEach((link, i) => {
-      if (i === index) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    const linkRect = monthLinks[index].getBoundingClientRect();
-    if (mobile.matches) {
-      const r = monthList.getBoundingClientRect();
-      if (linkRect.left < r.left + 5) monthList.scrollLeft -= r.left + 5 - linkRect.left;
-      else if (linkRect.right > r.right - 5) monthList.scrollLeft += linkRect.right - r.right + 5;
-    } else {
-      const r = monthPanel.getBoundingClientRect();
-      if (linkRect.top < r.top + 5) monthPanel.scrollTop -= r.top + 5 - linkRect.top;
-      else if (linkRect.bottom > r.bottom - 5) monthPanel.scrollTop += linkRect.bottom - r.bottom + 5;
-    }
-  }
-
-  function updatePage() {
-    pageFrame = 0;
-    const y = Math.max(0, window.scrollY);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? clamp(y / max, 0, 1) : 0;
-    const marker = headerHeight + Math.min(120, window.innerHeight * .2);
-    let active = '';
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= marker) active = section.id;
-      else break;
-    }
-
-    let month = 0;
-    const eventRect = events.getBoundingClientRect();
-    if (eventRect.bottom < marker) month = monthRows.length - 1;
-    else if (eventRect.top < window.innerHeight) {
-      const monthMarker = headerHeight + (mobile.matches ? monthPanel.offsetHeight + 7 : 16) + Math.min(68, window.innerHeight * .13);
-      for (let i = 0; i < monthRows.length; i++) {
-        if (monthRows[i].getBoundingClientRect().top <= monthMarker) month = i;
-        else break;
-      }
-    }
-
-    progress.style.transform = 'scaleX(' + ratio + ')';
-    header.classList.toggle('scrolled', y > 20);
-    floatToc.classList.toggle('visible', active !== '');
-    // The floating contact button steps aside once the contact area is in view.
-    fab.classList.toggle('visible', y > 400 && sns.getBoundingClientRect().top > window.innerHeight * .72);
-    highlightSection(active);
-    highlightMonth(month);
-  }
-  function requestPageUpdate() {
-    if (!pageFrame) pageFrame = requestAnimationFrame(updatePage);
-  }
-  function measureHeader() {
-    const h = Math.round(header.getBoundingClientRect().height);
-    if (h > 0 && h !== headerHeight) {
-      headerHeight = h;
-      document.documentElement.style.setProperty('--header-h', h + 'px');
-    }
-    requestPageUpdate();
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
-  window.addEventListener('scroll', requestPageUpdate, {passive: true});
-  window.addEventListener('resize', measureHeader, {passive: true});
-  window.addEventListener('hashchange', requestPageUpdate);
-  window.addEventListener('pageshow', measureHeader);
-  window.addEventListener('load', measureHeader, {once: true});
-  measureHeader();
-
-  /* Reveal once, with no invisible default state. */
-  if ('IntersectionObserver' in window && !motion.matches) {
-    const revealObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        if (!motion.matches) entry.target.classList.add('is-revealed');
-        revealObserver.unobserve(entry.target);
-      }
-    }, {rootMargin: '0px 0px 60px 0px', threshold: .01});
-    $$('.reveal').forEach(el => revealObserver.observe(el));
-
-    const countObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        countObserver.unobserve(entry.target);
-        if (motion.matches) return;
-        const card = entry.target;
-        const counters = $$('.cnt[data-t]', card);
-        const start = performance.now();
-        card.classList.add('counting');
-        function count(now) {
-          const t = motion.matches ? 1 : Math.min(1, (now - start) / 850);
-          const eased = 1 - Math.pow(1 - t, 3);
-          counters.forEach(el => {
-            const target = Number(el.dataset.t);
-            el.textContent = String(Math.round(target * eased));
-          });
-          if (t < 1) requestAnimationFrame(count);
-          else card.classList.remove('counting');
-        }
-        requestAnimationFrame(count);
-      });
-    }, {threshold: .55});
-    $$('.stat-card').forEach(el => countObserver.observe(el));
-  }
-
-  /* Carousel: preserve the loop, but expose only the original four testimonials. */
-  (() => {
-    const track = $('#voicesScroll');
-    const controls = $('#voiceControls');
-    const dots = $$('.v-dot', controls);
-    const real = $$('.voice-card', track);
-    const total = real.length;
-    if (total < 2) return;
-
-    const copies = () => {
-      const group = document.createDocumentFragment();
-      real.forEach(card => {
-        const clone = card.cloneNode(true);
-        clone.removeAttribute('aria-label');
-        clone.setAttribute('aria-hidden', 'true');
-        clone.setAttribute('inert', '');
-        clone.classList.add('voice-copy');
-        group.appendChild(clone);
-      });
-      return group;
-    };
-    track.insertBefore(copies(), track.firstChild);
-    track.appendChild(copies());
-    const cards = $$('.voice-card', track);
-    const status = $('#voiceStatus');
-    const totalText = String(total).padStart(2, '0');
-    let logical = 0;
-    let commanded = null;
-    let settleTimer = 0;
-    let drag = null;
-    let lastWidth = track.clientWidth;
-
-    function modulo(index) {
-      return (index % total + total) % total;
-    }
-    function setCurrent(index) {
-      logical = modulo(index);
-      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === logical)));
-      const message = String(logical + 1).padStart(2, '0') + ' / ' + totalText;
-      if (status.textContent !== message) status.textContent = message;
-    }
-    function offset(index) {
-      const card = cards[index];
-      const viewport = track.getBoundingClientRect();
-      const r = card.getBoundingClientRect();
-      return clamp(track.scrollLeft + r.left - viewport.left + (r.width - track.clientWidth) / 2, 0, Math.max(0, track.scrollWidth - track.clientWidth));
-    }
-    function nearest() {
-      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
-      let best = 0, distance = Infinity;
-      cards.forEach((card, index) => {
-        const r = card.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - center);
-        if (d < distance) { distance = d; best = index; }
-      });
-      return best;
-    }
-    function movePhysical(index, behavior) {
-      if (!cards[index]) return;
-      const left = offset(index);
-      if (typeof track.scrollTo === 'function') track.scrollTo({left, behavior});
-      else track.scrollLeft = left;
-    }
-    function settle() {
-      if (drag && drag.moved) return;
-      commanded = null;
-      const index = nearest();
-      const actual = modulo(index);
-      if (index < total || index >= total * 2) movePhysical(total + actual, 'auto');
-      setCurrent(actual);
-    }
-    function deferSettle() {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(settle, 160);
-    }
-    function goPhysical(index) {
-      if (index < 0 || index >= cards.length) {
-        const centered = total + modulo(commanded === null ? nearest() : commanded);
-        movePhysical(centered, 'auto');
-        index = centered + (index < 0 ? -1 : 1);
-      }
-      commanded = index;
-      setCurrent(index);
-      movePhysical(index, scrollBehavior());
-      deferSettle();
-    }
-    function step(direction) {
-      const base = commanded === null ? nearest() : commanded;
-      goPhysical(base + direction);
-    }
-    function goLogical(index) {
-      const base = commanded === null ? nearest() : commanded;
-      const targets = [index, total + index, 2 * total + index];
-      targets.sort((a, b) => Math.abs(a - base) - Math.abs(b - base));
-      goPhysical(targets[0]);
-    }
-
-    track.classList.add('is-enhanced');
-    controls.hidden = false;
-    movePhysical(total, 'auto');
-    setCurrent(0);
-    track.addEventListener('scroll', deferSettle, {passive: true});
-    // On a native touch or wheel gesture, follow the actual centered card.
-    track.addEventListener('touchstart', () => { commanded = null; }, {passive: true});
-    track.addEventListener('wheel', () => { commanded = null; }, {passive: true});
-    $('#voicePrev').addEventListener('click', () => step(-1));
-    $('#voiceNext').addEventListener('click', () => step(1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => goLogical(i)));
-    track.addEventListener('keydown', event => {
-      if (event.target !== track) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
-      else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
-      else if (event.key === 'Home') { event.preventDefault(); goLogical(0); }
-      else if (event.key === 'End') { event.preventDefault(); goLogical(total - 1); }
-    });
-
-    // Desktop drag complements the browser's native touch scrolling.
-    track.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      commanded = null;
-      drag = {id: event.pointerId, x: event.clientX, left: track.scrollLeft, moved: false};
-      if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
-    });
-    track.addEventListener('pointermove', event => {
-      if (!drag || drag.id !== event.pointerId) return;
-      const delta = event.clientX - drag.x;
-      if (!drag.moved && Math.abs(delta) < 5) return;
-      drag.moved = true;
-      track.classList.add('grabbing');
-      event.preventDefault();
-      track.scrollLeft = drag.left - delta;
-    });
-    function finishDrag(event) {
-      if (!drag || drag.id !== event.pointerId) return;
-      const moved = drag.moved;
-      drag = null;
-      const index = nearest();
-      track.classList.remove('grabbing');
-      if (track.hasPointerCapture && track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
-      if (moved) goPhysical(index);
-    }
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => track.addEventListener(type, finishDrag));
-
-    const recenter = () => {
-      const width = track.clientWidth;
-      if (!width || width === lastWidth) return;
-      lastWidth = width;
-      clearTimeout(settleTimer);
-      commanded = null;
-      movePhysical(total + logical, 'auto');
-      setCurrent(logical);
-    };
-    if ('ResizeObserver' in window) new ResizeObserver(recenter).observe(track);
-    window.addEventListener('resize', recenter, {passive: true});
-  })();
-
-  /* Low-cost canvas decoration, suspended while off screen or in a background tab. */
-  (() => {
-    const hero = $('.hero');
-    const canvas = $('#heroCanvas');
-    let ctx = null;
-    try { ctx = canvas.getContext('2d'); } catch (_) { /* Decorative only. */ }
-    let width = 0, height = 0, dpr = 1;
-    let frame = 0, last = 0;
-    let visible = false;
-    const particles = Array.from({length: 30}, (_, i) => ({
-      x: Math.random(), y: Math.random(),
-      vx: (Math.random() - .5) * .020,
-      vy: (Math.random() - .5) * .027,
-      r: 1.15 + Math.random() * 1.65,
-      color: i % 6 === 0 ? 'rgba(208,164,34,.25)' : 'rgba(35,156,86,.30)'
-    }));
-    function resizeCanvas() {
-      if (!ctx) return;
-      const r = hero.getBoundingClientRect();
-      width = r.width;
-      height = r.height;
-      dpr = Math.min(1.75, window.devicePixelRatio || 1);
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function running() { return visible && !motion.matches && !document.hidden; }
-    function draw(now) {
-      frame = 0;
-      if (!ctx || !running()) { last = 0; return; }
-      // 30 fps is enough for this subtle background.
-      const elapsed = last ? now - last : 34;
-      if (elapsed >= 32) {
-        const dt = Math.min(elapsed / 1000, .08);
-        last = now;
-        ctx.clearRect(0, 0, width, height);
-        const count = width < 640 ? 15 : particles.length;
-        for (let i = 0; i < count; i++) {
-          const p = particles[i];
-          p.x = (p.x + p.vx * dt + 1) % 1;
-          p.y = (p.y + p.vy * dt + 1) % 1;
-          ctx.beginPath();
-          ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
-      }
-      frame = requestAnimationFrame(draw);
-    }
-    function sync() {
-      const active = running();
-      hero.classList.toggle('is-inview', active);
-      if (active && ctx && !frame) { last = 0; frame = requestAnimationFrame(draw); }
-      if (!active) {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0; last = 0;
-      }
-    }
-    function checkVisible() {
-      const r = hero.getBoundingClientRect();
-      visible = r.bottom > headerHeight && r.top < window.innerHeight;
-      sync();
-    }
-    resizeCanvas();
-    if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(hero);
-    else window.addEventListener('resize', resizeCanvas, {passive: true});
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        sync();
-      }, {threshold: .01}).observe(hero);
-    } else window.addEventListener('scroll', checkVisible, {passive: true});
-    document.addEventListener('visibilitychange', sync);
-    listenMedia(motion, sync);
-    checkVisible();
-  })();
-
-  /* Lazy Instagram preview, with a clear fallback on narrow screens or errors. */
-  (() => {
-    const root = $('#instagramPreview');
-    const shell = $('#igEmbedShell');
-    const stage = $('#igEmbedStage');
-    const host = $('#igEmbedHost');
-    const template = $('#igEmbedTemplate');
-    const placeholder = $('#igEmbedPlaceholder');
-    const status = $('#igEmbedStatus');
-    let started = false, done = false, timer = 0, mutations = null;
-    const watchedFrames = new WeakSet();
-
-    function finish(ready, message) {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      if (mutations) mutations.disconnect();
-      shell.classList.remove('loading');
-      shell.setAttribute('aria-busy', 'false');
-      host.hidden = !ready;
-      host.setAttribute('aria-hidden', String(!ready));
-      if (ready) {
-        if (placeholder.contains(document.activeElement)) $('.ig-embed-foot a', shell).focus({preventScroll: true});
-        placeholder.hidden = true;
-      } else {
-        placeholder.hidden = false;
-        status.textContent = message || 'プレビューを表示できませんでした。公式Instagramで最新情報をご覧ください。';
-      }
-    }
-
-    function watchFrames() {
-      if (done) return;
-      $$('iframe', host).forEach(frame => {
-        if (watchedFrames.has(frame)) return;
-        watchedFrames.add(frame);
-        if (!frame.title) frame.title = 'FIJIの公式Instagramプロフィール';
-        frame.addEventListener('load', () => finish(true), {once: true});
-        frame.addEventListener('error', () => finish(false), {once: true});
-      });
-    }
-
-    function processEmbed() {
-      if (done) return;
-      try {
-        if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-        watchFrames();
-      } catch (_) { finish(false); }
-    }
-
-    function loadEmbed() {
-      if (started) return;
-      started = true;
-      if (stage.clientWidth < 325 || !('MutationObserver' in window)) {
-        finish(false, '画面サイズに合わせてプロフィールへのリンクを表示しています。');
-        return;
-      }
-      shell.classList.add('loading');
-      shell.setAttribute('aria-busy', 'true');
-      status.textContent = 'Instagramプレビューを読み込んでいます。';
-      host.hidden = false;
-      host.appendChild(template.content.cloneNode(true));
-      mutations = new MutationObserver(watchFrames);
-      mutations.observe(host, {childList: true, subtree: true});
-      timer = setTimeout(() => finish(false), 8500);
-      if (window.instgrm && window.instgrm.Embeds) { processEmbed(); return; }
-      let script = $('script[src*="instagram.com/embed.js"]');
-      if (!script) {
-        script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.instagram.com/embed.js';
-        script.addEventListener('load', processEmbed, {once: true});
-        script.addEventListener('error', () => finish(false), {once: true});
-        document.head.appendChild(script);
-      } else {
-        script.addEventListener('load', processEmbed, {once: true});
-        script.addEventListener('error', () => finish(false), {once: true});
-      }
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); loadEmbed(); }
-      }, {rootMargin: '380px 0px'});
-      observer.observe(root);
-    } else loadEmbed();
-  })();
++'<div class="fj-event-name" style="font-size:1.3rem;font-weight:700;color:#162820;line-height:1.3;margin-bottom:8px">'+d.e+'</div>'
++'<div class="fj-event-en" style="font-size:0.55rem;font-weight:700;letter-spacing:4px;color:#3d6b52;opacity:0.48">'+d.s+'</div>'
++'</div>'
++'</div>';
+contentList.appendChild(cc);
+});
+function setActive(idx){
+if(cur===idx) return;
+cur=idx;
+var items=navList.children;
+for(var i=0;i<items.length;i++){
+var mn=items[i].querySelector('.fj-mn');
+var lb=items[i].querySelector('.fj-lb');
+if(i===idx){
+items[i].style.background='rgba(46,204,113,0.08)';
+mn.style.color='#1aab57'; mn.style.fontSize='1.22rem';
+lb.style.color='#2ecc71';
+var h=items[i].offsetHeight;
+var t=items[i].offsetTop;
+indicator.style.top=(t+h/2-24)+'px';
+indicator.style.height='48px';
+} else {
+items[i].style.background='none';
+mn.style.color='#3d6b52'; mn.style.fontSize='1.05rem';
+lb.style.color='#bee8d0';
+}
+}
+}
+var fadeObs=new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if(e.isIntersecting){
+e.target.style.opacity='1';
+e.target.style.transform='translateY(0)';
+fadeObs.unobserve(e.target);
+}
+});
+},{threshold:0.1});
+var trackObs=new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if(e.isIntersecting) setActive(parseInt(e.target.dataset.i));
+});
+},{threshold:0.35,rootMargin:'-12% 0px -48% 0px'});
+contentList.querySelectorAll('.fj-cc').forEach(function(el){
+fadeObs.observe(el);
+trackObs.observe(el);
+});
+window.fjScrollTo=function(idx){
+var el=document.getElementById('fjM'+idx);
+if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+setTimeout(function(){setActive(idx);},100);
+};
+setTimeout(function(){setActive(0);},150);
 })();
-  </script>
+</script>
+<div class="cdiv cdiv-a"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="var(--gp)"/></svg></div>
+<div id="faq" class="faq-bg">
+<div class="faq-inner">
+<div class="sec-label reveal">FAQ</div>
+<div class="sec-title reveal">よくある<span>質問</span></div>
+<div class="sec-lead reveal">気になることをまとめました。</div>
+<div class="faq-chat">
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">テニス未経験でも入れますか？</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">もちろんです！未経験の方も多く在籍しています。先輩がラケットの持ち方から丁寧に指導しますので、安心して参加してください。</div></div>
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">硬式・軟式どちらか片方しか経験がないのですが大丈夫ですか？</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">全く問題ありません！どちらの経験でも活躍できます。両方体験するメンバーも多いですよ。</div></div>
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">活動に毎回参加しないといけませんか？</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">参加は自由です。途中参加・早退もOK！授業やバイトの都合に合わせて無理なく活動できます。</div></div>
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">ラケットを持っていないのですが大丈夫ですか？</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">試打会ではラケットを貸し出しています。手ぶらでOKです！購入を検討中の方には先輩がアドバイスします。</div></div>
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">他のサークルと掛け持ちはできますか？</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">はい、掛け持ちのメンバーも多数います。週1回程度なので、他の活動と両立しやすい環境です。</div></div>
+<div class="faq-row q-row"><div class="chat-avatar q-avatar">?</div><div class="chat-bubble q-bubble">男女比や雰囲気を教えてください。</div></div>
+<div class="faq-row"><div class="chat-avatar a-avatar">F</div><div class="chat-bubble a-bubble">男女比は約5:5で、約130名全員が仲良し。学年問わずフラットな雰囲気で、先輩も気さくで話しかけやすいですよ！</div></div>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-a"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="var(--gp)"/></svg></div>
+<div id="sns" class="sns-bg">
+<div class="sns-inner">
+<div class="sec-label reveal">SNS & CONTACT</div>
+<div class="sec-title reveal">SNS・<span>お問い合わせ</span></div>
+<div class="sec-lead reveal">活動の様子やイベントの最新情報は公式Instagramで発信しています。お問い合わせもDMからお気軽にどうぞ。</div>
+<div class="ig-live-panel reveal" id="instagramPreview">
+<div class="ig-preview-head">
+<div class="ig-preview-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+<div><div class="ig-preview-kicker">INSTAGRAM PREVIEW</div><h3>FIJIの最新情報</h3></div>
+<span class="ig-live-badge"><i></i> OFFICIAL</span>
+</div>
+<div class="ig-preview-layout">
+<div class="ig-embed-shell" id="igEmbedShell">
+<div class="ig-skeleton" aria-hidden="true"><div class="ig-sk-head"><span></span><b></b></div><div class="ig-sk-photo"></div><div class="ig-sk-line"></div><div class="ig-sk-line short"></div></div>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/fijiofficial_1972/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+<a class="ig-embed-fallback" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener"><span>Instagramプレビューを読み込んでいます</span><strong>@fijiofficial_1972</strong><small>表示されない場合はInstagramで開いてください →</small></a>
+</blockquote>
+</div>
+<a class="ig-profile-card" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener">
+<div class="ig-profile-glow"></div><div class="ig-profile-logo">FI<span>J</span>I</div><div class="ig-profile-handle">@fijiofficial_1972</div><p>活動風景やイベントの様子を随時更新しています。フォローすると、FIJIの日常をもっと近くで見られます。</p><div class="ig-profile-cta">プロフィールを開く <span>→</span></div>
+</a>
+</div>
+<p class="ig-preview-note">※ 公開プロフィールの公式埋め込みです。Instagram側の設定や通信環境により、プロフィールカード表示へ切り替わる場合があります。</p>
+</div>
+</div>
+</div>
+<div class="cdiv cdiv-c"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,70 1080,10 1440,50 L1440,80 L0,80 Z" fill="var(--gd)"/><path d="M0,20 C360,70 1080,10 1440,50 L1440,80 L0,80 Z" fill="url(#wgrad)" opacity="0.5"/><defs><linearGradient id="wgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#1aab57"/><stop offset="100%" stop-color="#23c165"/></linearGradient></defs></svg></div>
+<div class="cta-section">
+<div class="cta-ring cta-r1"></div><div class="cta-ring cta-r2"></div><div class="cta-ring cta-r3"></div>
+<div class="cta-content reveal">
+<div class="cta-tag">FIJI OFFICIAL</div>
+<div class="cta-title"><span class="cta-title-line">FIJIの日々を、</span><span class="cta-title-line">もっと近くに。</span></div>
+<div class="cta-text">普段の活動風景やイベントの様子は、<br>公式Instagramで随時発信しています。<br><br>最新のFIJIを、ぜひチェックしてください。</div>
+<a class="cta-btn" href="https://www.instagram.com/fijiofficial_1972" target="_blank" rel="noopener"><span>INSTAGRAMを見る</span></a>
+</div>
+</div>
+<footer>
+<div class="footer-logo">FI<span>J</span>I</div>
+<div class="footer-copy">© 國學院大學 テニス同好会 FIJI. ALL RIGHTS RESERVED.</div>
+</footer>
+<script>
+(function(){
+const sections=[
+{id:'about',label:'FIJIとは'},
+{id:'activity',label:'活動'},
+{id:'features',label:'魅力'},
+{id:'voices',label:'声'},
+{id:'events',label:'イベント'},
+{id:'faq',label:'FAQ'},
+{id:'sns',label:'SNS'}
+];
+const tocInner=document.getElementById('tocInner');
+const tocItems={};
+const tocDots={};
+sections.forEach(s=>{
+const item=document.createElement('div');
+item.title=s.label;
+item.style.cssText='display:flex;align-items:center;gap:6px;cursor:pointer;padding:3px 4px;border-radius:8px;transition:background 0.2s';
+const dot=document.createElement('div');
+dot.style.cssText='width:7px;height:7px;border-radius:50%;background:#bee8d0;transition:all 0.3s;flex-shrink:0';
+const lbl=document.createElement('span');
+lbl.textContent=s.label;
+lbl.style.cssText='font-size:0.58rem;font-weight:700;color:var(--sub);white-space:nowrap;max-width:0;overflow:hidden;transition:max-width 0.3s,opacity 0.3s;opacity:0';
+item.appendChild(dot);item.appendChild(lbl);
+item.addEventListener('click',()=>document.getElementById(s.id)?.scrollIntoView({behavior:'smooth'}));
+item.addEventListener('mouseover',()=>{lbl.style.maxWidth='80px';lbl.style.opacity='1'});
+item.addEventListener('mouseout',()=>{lbl.style.maxWidth='0';lbl.style.opacity='0'});
+tocInner.appendChild(item);
+tocItems[s.id]=item;tocDots[s.id]=dot;
+});
+const floatToc=document.getElementById('floatToc');
+const navLinks=document.querySelectorAll('.nav-links a');
+let curSection='';
+const secObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+const id=e.target.id;
+if(id===curSection)return;
+curSection=id;
+navLinks.forEach(a=>{
+const href=a.getAttribute('href').replace('#','');
+if(href===id){
+a.style.color='var(--gd)';
+a.style.fontWeight='900';
+} else {
+a.style.color='';
+a.style.fontWeight='';
+}
+});
+Object.keys(tocDots).forEach(k=>{
+tocDots[k].style.background=k===id?'var(--gd)':'#bee8d0';
+tocDots[k].style.transform=k===id?'scale(1.5)':'scale(1)';
+tocItems[k].style.background=k===id?'rgba(26,171,87,0.08)':'';
+});
+}
+});
+},{threshold:0.25,rootMargin:'-10% 0px -60% 0px'});
+sections.forEach(s=>{const el=document.getElementById(s.id);if(el)secObs.observe(el);});
+window.addEventListener('scroll',()=>{
+floatToc.style.opacity=window.scrollY>200?'1':'0';
+},{passive:true});
+})();
+(function(){
+function confettiBurst(card){
+const rect=card.getBoundingClientRect();
+const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+const colors=['#2ecc71','#f5c842','#1aab57','#fff','#d4f5e3'];
+for(let i=0;i<22;i++){
+const el=document.createElement('div');
+const sz=Math.random()*7+3;
+const col=colors[Math.floor(Math.random()*colors.length)];
+el.style.cssText=`position:fixed;width:${sz}px;height:${Math.random()>0.5?sz:sz*2.5}px;background:${col};left:${cx}px;top:${cy}px;pointer-events:none;z-index:9999;border-radius:${Math.random()>0.5?'50%':'2px'};transform:translate(-50%,-50%)`;
+document.body.appendChild(el);
+const angle=Math.random()*Math.PI*2;
+const speed=Math.random()*7+3;
+let vx=Math.cos(angle)*speed,vy=Math.sin(angle)*speed-4;
+let x=cx,y=cy,life=1,rot=Math.random()*360;
+const step=()=>{
+x+=vx;y+=vy;vy+=0.25;life-=0.022;rot+=vx*3;
+el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=life;el.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;
+if(life>0)requestAnimationFrame(step);else el.remove();
+};
+requestAnimationFrame(step);
+}
+}
+const origSnap=window.snapCount;
+window.snapCount=function(el,target){
+if(typeof origSnap==='function') origSnap(el,target);
+setTimeout(()=>{
+const card=el.closest('.stat-card');
+if(card) confettiBurst(card);
+},320);
+};
+document.querySelectorAll('.stat-card').forEach(card=>{
+card.addEventListener('click',()=>setTimeout(()=>confettiBurst(card),320));
+});
+})();
+window.addEventListener('load',()=>{
+setTimeout(()=>{document.getElementById('loader').classList.add('hide')},1300);
+});
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+prog.style.width=pct+'%';
+},{passive:true});
+function toggleDrawer(){document.getElementById('hbg').classList.toggle('open');document.getElementById('drawer').classList.toggle('open');document.getElementById('drwOv').classList.toggle('open')}
+function closeDrawer(){document.getElementById('hbg').classList.remove('open');document.getElementById('drawer').classList.remove('open');document.getElementById('drwOv').classList.remove('open')}
+const pageNav=document.querySelector('nav');window.addEventListener('scroll',()=>{pageNav?.classList.toggle('scrolled',window.scrollY>24)},{passive:true});const fab=document.getElementById('fab');
+window.addEventListener('scroll',()=>{fab.classList.toggle('visible',window.scrollY>400)},{passive:true});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.07});
+document.querySelectorAll('.reveal,.reveal-scale').forEach(el=>obs.observe(el));
+const chatObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');chatObs.unobserve(e.target)}});
+},{threshold:0.2});
+document.querySelectorAll('.faq-row').forEach((el,i)=>{
+el.style.transitionDelay=(i*0.08)+'s';
+chatObs.observe(el);
+});
+function snapCount(el,target){
+const card=el.closest('.stat-card');
+if(el._running) return;
+el._running=true;
+let elapsed=0;const flashDur=300,interval=26;
+const t=setInterval(()=>{
+elapsed+=interval;el.textContent=Math.floor(Math.random()*(target+1));
+if(elapsed>=flashDur){
+clearInterval(t);el.textContent=target;el._running=false;
+if(card){card.style.transition='transform 0.07s,box-shadow 0.07s';card.style.transform='scale(1.15) translateY(-4px)';card.style.boxShadow='0 0 0 6px rgba(255,255,255,0.3),0 20px 56px rgba(0,0,0,0.2)';
+setTimeout(()=>{card.style.transition='transform 0.5s cubic-bezier(0.22,1,0.36,1),box-shadow 0.5s';card.style.transform='';card.style.boxShadow=''},110)}
+}
+},interval);
+}
+const cntObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){const delay=Array.from(document.querySelectorAll('.cnt[data-t]')).indexOf(e.target)*100;setTimeout(()=>snapCount(e.target,parseInt(e.target.dataset.t)),delay);cntObs.unobserve(e.target)}});
+},{threshold:0.4});
+document.querySelectorAll('.cnt[data-t]').forEach(el=>cntObs.observe(el));
+document.querySelectorAll('.stat-card').forEach(card=>{
+card.style.cursor='pointer';
+card.addEventListener('click',()=>{
+const el=card.querySelector('.cnt[data-t]');
+if(el) snapCount(el,parseInt(el.dataset.t));
+});
+});
+const barObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){const w=e.target.dataset.w;setTimeout(()=>{e.target.style.width=w+'%'},400);barObs.unobserve(e.target)}});
+},{threshold:0.5});
+document.querySelectorAll('.stats-mini-fill').forEach(el=>barObs.observe(el));
+(function(){
+const scroll = document.getElementById('voicesScroll');
+if(!scroll) return;
+const dots = document.querySelectorAll('.v-dot');
+const REAL = 4;
+const origCards = Array.from(scroll.querySelectorAll('.voice-card'));
+origCards.forEach(c => scroll.appendChild(c.cloneNode(true)));
+origCards.slice().reverse().forEach(c => scroll.insertBefore(c.cloneNode(true), scroll.firstChild));
+function getCardW(){
+const c = scroll.querySelectorAll('.voice-card')[0];
+return c ? c.offsetWidth + 24 : 0;
+}
+function getOffset(idx){
+const c = scroll.querySelectorAll('.voice-card')[REAL + idx];
+if(!c) return 0;
+return c.offsetLeft - (scroll.offsetWidth - c.offsetWidth) / 2;
+}
+let curIdx = 0;
+let isJumping = false;
+function initScroll(){
+scroll.scrollLeft = getOffset(0);
+}
+if(document.readyState === 'complete') initScroll();
+else window.addEventListener('load', initScroll);
+function updateDots(i){
+curIdx = ((i % REAL) + REAL) % REAL;
+dots.forEach((d,j) => d.classList.toggle('active', j === curIdx));
+}
+window.goVoice = function(i){
+scroll.scrollTo({left: getOffset(i), behavior:'smooth'});
+updateDots(i);
+};
+let scrollTimer = null;
+scroll.addEventListener('scroll', ()=>{
+if(isJumping) return;
+clearTimeout(scrollTimer);
+scrollTimer = setTimeout(()=>{
+const all = scroll.querySelectorAll('.voice-card');
+let closest = 0, minDist = Infinity;
+all.forEach((c,i)=>{
+const dist = Math.abs(c.getBoundingClientRect().left + c.offsetWidth/2 - window.innerWidth/2);
+if(dist < minDist){ minDist = dist; closest = i; }
+});
+if(closest < REAL){
+isJumping = true;
+const jumpTo = getOffset(closest);
+scroll.scrollLeft = jumpTo;
+updateDots(closest);
+setTimeout(()=>{ isJumping = false; }, 50);
+}
+else if(closest >= REAL * 2){
+isJumping = true;
+const realIdx = closest - REAL * 2;
+const jumpTo = getOffset(realIdx);
+scroll.scrollLeft = jumpTo;
+updateDots(realIdx);
+setTimeout(()=>{ isJumping = false; }, 50);
+} else {
+updateDots(closest - REAL);
+}
+}, 80);
+}, {passive:true});
+let isDown=false, startX=0, scrollLeft=0;
+scroll.addEventListener('mousedown', e=>{isDown=true;scroll.classList.add('grabbing');startX=e.pageX-scroll.offsetLeft;scrollLeft=scroll.scrollLeft});
+scroll.addEventListener('mouseleave',()=>{isDown=false;scroll.classList.remove('grabbing')});
+scroll.addEventListener('mouseup',()=>{isDown=false;scroll.classList.remove('grabbing')});
+scroll.addEventListener('mousemove',e=>{
+if(!isDown) return;
+e.preventDefault();
+const x=e.pageX-scroll.offsetLeft;
+scroll.scrollLeft=scrollLeft-(x-startX)*1.2;
+});
+})();
+const pulseGlitch=()=>{const g=document.getElementById('glitch');if(g){g.classList.add('ga');setTimeout(()=>g.classList.remove('ga'),700)}};setTimeout(pulseGlitch,1800);setInterval(pulseGlitch,9000);
+window.addEventListener('scroll',()=>{
+const g=document.getElementById('glitch');if(!g)return;
+const pct=Math.min(1,window.scrollY/400);
+const pos=Math.round(pct*100);
+g.style.backgroundPosition=`${pos}% 50%`;
+},{passive:true});
+(function(){
+const canvas=document.getElementById('heroCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+resize();
+window.addEventListener('resize',resize);
+for(let i=0;i<38;i++){
+particles.push({
+x:Math.random()*1400,y:Math.random()*900,
+r:Math.random()*3+1,
+vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,
+o:Math.random()*0.4+0.1
+});
+}
+function draw(){
+ctx.clearRect(0,0,W,H);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(46,204,113,${p.o})`;
+ctx.fill();
+p.x+=p.vx;p.y+=p.vy;
+if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+<script>
+(function(){
+  const root=document.getElementById('instagramPreview');
+  const shell=document.getElementById('igEmbedShell');
+  if(!root||!shell)return;
+  let started=false;
+  const markReady=()=>{
+    if(shell.querySelector('iframe')){
+      shell.classList.add('ready');
+      shell.classList.remove('fallback');
+      return true;
+    }
+    return false;
+  };
+  const mutations=new MutationObserver(()=>markReady());
+  mutations.observe(shell,{childList:true,subtree:true});
+  const processEmbed=()=>{
+    if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();
+  };
+  const loadEmbed=()=>{
+    if(started)return;
+    started=true;
+    const existing=document.querySelector('script[src*="instagram.com/embed.js"]');
+    if(existing){processEmbed();}
+    else{
+      const script=document.createElement('script');
+      script.async=true;
+      script.src='https://www.instagram.com/embed.js';
+      script.onload=processEmbed;
+      script.onerror=()=>shell.classList.add('fallback');
+      document.body.appendChild(script);
+    }
+    setTimeout(()=>{if(!markReady())shell.classList.add('fallback')},9000);
+  };
+  if('IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){loadEmbed();observer.disconnect();}
+    },{rootMargin:'500px 0px'});
+    observer.observe(root);
+  }else loadEmbed();
+})();
+</script>
 </body>
 </html>
