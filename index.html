@@ -1453,7 +1453,8 @@ body.drawer-open { overflow: hidden; }
     const status = $('#voiceStatus');
     const totalText = String(total).padStart(2, '0');
     let logical = 0;
-    let commanded = null;
+    // Keep the selected target through delayed snap events. A gesture releases it.
+    let commanded = total;
     let settleTimer = 0;
     let drag = null;
     let touching = false;
@@ -1493,10 +1494,9 @@ body.drawer-open { overflow: hidden; }
     }
     function settle() {
       if (drag || touching) return;
-      const index = commanded ?? nearest();
-      commanded = null;
-      const actual = modulo(index);
+      const actual = modulo(commanded ?? nearest());
       const center = total + actual;
+      commanded = center;
       if (Math.abs(track.scrollLeft - offset(center)) > 1) movePhysical(center, 'auto');
       setCurrent(actual);
     }
@@ -1521,7 +1521,7 @@ body.drawer-open { overflow: hidden; }
     }
     function goLogical(index) {
       const base = commanded === null ? nearest() : commanded;
-      const targets = [index, total + index, 2 * total + index];
+      const targets = [total + index, index, 2 * total + index];
       targets.sort((a, b) => Math.abs(a - base) - Math.abs(b - base));
       goPhysical(targets[0]);
     }
@@ -1542,7 +1542,9 @@ body.drawer-open { overflow: hidden; }
     }
     track.addEventListener('touchend', finishTouch, {passive: true});
     track.addEventListener('touchcancel', finishTouch, {passive: true});
-    track.addEventListener('wheel', () => { commanded = null; }, {passive: true});
+    track.addEventListener('wheel', event => {
+      if (event.deltaX || event.shiftKey) commanded = null;
+    }, {passive: true});
     $('#voicePrev').addEventListener('click', () => step(-1));
     $('#voiceNext').addEventListener('click', () => step(1));
     dots.forEach((dot, i) => dot.addEventListener('click', () => goLogical(i)));
@@ -1587,8 +1589,8 @@ body.drawer-open { overflow: hidden; }
       if (!width || width === lastWidth) return;
       lastWidth = width;
       clearTimeout(settleTimer);
-      commanded = null;
-      movePhysical(total + logical, 'auto');
+      commanded = total + logical;
+      movePhysical(commanded, 'auto');
       setCurrent(logical);
     };
     if ('ResizeObserver' in window) new ResizeObserver(recenter).observe(track);
