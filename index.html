@@ -673,11 +673,11 @@ body.drawer-open { overflow: hidden; }
 .faq-pair.is-revealed .q-row { transform-origin: top right; animation-delay: 0s; }
 .cta-content.is-revealed > * { animation: section-enter .6s calc(var(--order,0) * 85ms) var(--ease) backwards; }
 
-/* Scale around the centre so slide offsets and snap points stay stable. */
+/* Keep each snap target stationary throughout a carousel transition. */
 .voices-scroll.is-enhanced .voice-card {
-  transition: transform .44s var(--ease), border-color .35s, box-shadow .35s;
+  transition: background-color .35s, border-color .35s, box-shadow .35s;
 }
-.voices-scroll.is-enhanced .voice-card:not(.is-current) { transform: scale(.958); }
+.voices-scroll.is-enhanced .voice-card:not(.is-current) { background-color: #f7fcf9; }
 .voice-card.is-current { border-color: #90ce9d; box-shadow: 0 8px 24px #12562c14; }
 .voice-q { transition: color .32s, transform .42s var(--ease); transform-origin: left bottom; }
 .is-current .voice-q { color: #45a569; transform: translateY(-2px) scale(1.08); }
@@ -1456,6 +1456,7 @@ body.drawer-open { overflow: hidden; }
     let commanded = null;
     let settleTimer = 0;
     let drag = null;
+    let touching = false;
     let lastWidth = track.clientWidth;
 
     function modulo(index) {
@@ -1491,11 +1492,12 @@ body.drawer-open { overflow: hidden; }
       else track.scrollLeft = left;
     }
     function settle() {
-      if (drag && drag.moved) return;
+      if (drag || touching) return;
+      const index = commanded ?? nearest();
       commanded = null;
-      const index = nearest();
       const actual = modulo(index);
-      if (index < total || index >= total * 2) movePhysical(total + actual, 'auto');
+      const center = total + actual;
+      if (Math.abs(track.scrollLeft - offset(center)) > 1) movePhysical(center, 'auto');
       setCurrent(actual);
     }
     function deferSettle() {
@@ -1530,7 +1532,16 @@ body.drawer-open { overflow: hidden; }
     setCurrent(0);
     track.addEventListener('scroll', deferSettle, {passive: true});
     // On a native touch or wheel gesture, follow the actual centered card.
-    track.addEventListener('touchstart', () => { commanded = null; }, {passive: true});
+    track.addEventListener('touchstart', () => {
+      touching = true;
+      commanded = null;
+    }, {passive: true});
+    function finishTouch(event) {
+      touching = event.touches.length > 0;
+      if (!touching) deferSettle();
+    }
+    track.addEventListener('touchend', finishTouch, {passive: true});
+    track.addEventListener('touchcancel', finishTouch, {passive: true});
     track.addEventListener('wheel', () => { commanded = null; }, {passive: true});
     $('#voicePrev').addEventListener('click', () => step(-1));
     $('#voiceNext').addEventListener('click', () => step(1));
@@ -1567,6 +1578,7 @@ body.drawer-open { overflow: hidden; }
       track.classList.remove('grabbing');
       if (track.hasPointerCapture && track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
       if (moved) goPhysical(index);
+      else deferSettle();
     }
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => track.addEventListener(type, finishDrag));
 
