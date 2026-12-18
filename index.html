@@ -121,7 +121,7 @@ svg { display: block; }
   transition: background-color .2s, transform .3s var(--ease), box-shadow .3s, border-color .2s;
 }
 .btn .icon { width: 18px; height: 18px; transition: transform .3s var(--ease); }
-.btn:active, .icon-btn:active { transform: scale(.96); }
+.btn:active, .icon-btn:active, .fab.visible:active { transform: scale(.96); transition-duration: .09s; }
 .btn--light { color: var(--green-deep); background: var(--white); border-color: var(--line); }
 .btn--ig { color: #92215b; background: var(--white); }
 .btn--outline { color: var(--green-deep); background: var(--white); border-color: var(--line); }
@@ -178,7 +178,7 @@ svg { display: block; }
   transition: color .2s, background-color .2s;
 }
 .nav-links a[aria-current="location"], .drawer-links a[aria-current="location"] { color: var(--green-deep); background: var(--mint); }
-.nav-links a[aria-current="location"]::after {
+.nav-links a::after {
   content: ""; position: absolute; height: 2px; background: var(--green); left: 12px; right: 12px; bottom: 4px; border-radius: 5px;
 }
 .icon-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--green-deep); cursor: pointer; padding: 0; transition: transform .3s var(--ease), background-color .2s, border-color .2s; }
@@ -220,7 +220,7 @@ body.drawer-open { overflow: hidden; }
 }
 .fab.visible { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
 
-/* Hero: the familiar FIJI wordmark, a tennis court and a moving tennis ball. */
+/* Hero: court lines and the FIJI wordmark. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: max(580px, calc(100vh - var(--header-h)));
@@ -234,15 +234,35 @@ body.drawer-open { overflow: hidden; }
     linear-gradient(160deg, #e0f7ec, #fff 50%, #edfaf4);
 }
 .hero-content { position: relative; z-index: 1; width: 100%; min-width: 0; max-width: 760px; }
-.court-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .065; color: var(--green-deep); pointer-events: none; z-index: -2; }
-.court-svg * { vector-effect: non-scaling-stroke; }
+/* Court markings draw once. Short strokes trace two returns along the edges. */
+.court-svg, .rally {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  z-index: -2; color: #248345;
+}
+.court-svg { opacity: .105; }
+.court-svg path, .rally path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.court-svg path { animation: court-draw 1.35s var(--intro-delay) var(--ease) backwards; }
+.court-svg path + path { animation-delay: calc(var(--intro-delay) + .2s); }
+@keyframes court-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+.rally { z-index: -1; }
+.rally path { opacity: 0; stroke-dasharray: .14 1.1; stroke-dashoffset: .14; }
+.hero.is-inview .rally path { animation: return-shot 7s calc(var(--intro-delay) + .2s) ease-in-out 2; }
+.hero.is-inview .rally path + path { animation-delay: calc(var(--intro-delay) + 1.15s); }
+@keyframes return-shot {
+  0% { stroke-dashoffset: .15; opacity: 0; }
+  5%, 16% { opacity: .55; }
+  24%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@supports (animation-timeline: scroll()) {
+  .court-svg { animation: court-drift linear both; animation-timeline: scroll(root); animation-range: 0 95svh; }
+  @keyframes court-drift { to { transform: translateY(9%) scale(1.06); opacity: .035; } }
+}
 .hero-dots { position: absolute; inset: 0; z-index: -1; opacity: .4; pointer-events: none; background: radial-gradient(circle, #c2e8cd 1px, transparent 1.4px) 0 0 / 30px 30px; mask-image: radial-gradient(ellipse, transparent 30%, #000 85%); -webkit-mask-image: radial-gradient(ellipse, transparent 30%, #000 85%); }
 .hero-orb { position: absolute; z-index: -1; width: min(440px, 72vw); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(46,204,113,.13), transparent 69%); top: -18%; right: -8%; opacity: .8; }
 .hero-orb--yellow { width: min(350px, 60vw); background: radial-gradient(circle, rgba(245,200,66,.15), transparent 68%); top: auto; right: auto; left: -5%; bottom: -10%; }
-.hero.is-inview .hero-orb { animation: breathe 11s ease-in-out infinite alternate; }
+.hero.is-inview .hero-orb { animation: breathe 9s ease-in-out 2 alternate; }
 .hero.is-inview .hero-orb--yellow { animation-delay: -5s; }
 @keyframes breathe { to { transform: translate(22px, 12px) scale(1.1); } }
-#heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
 .hero-tag {
   display: inline-flex; align-items: center; border-radius: 999px; background: #168746;
   color: white; padding: 8px 18px; font-size: clamp(.72rem, 1.5vw, .86rem); font-weight: 700;
@@ -254,8 +274,30 @@ body.drawer-open { overflow: hidden; }
   letter-spacing: -.035em; line-height: 1.02; color: var(--green-deep); padding: 0 .04em .045em;
   text-shadow: 0 10px 34px rgba(17,104,59,.12);
 }
+.glitch span {
+  display: inline-block; transform-origin: center 86%;
+  animation: rally-letter .68s calc(var(--intro-delay) + var(--beat)) cubic-bezier(.22,.7,.22,1) backwards;
+}
+.glitch span:nth-child(1) { --beat: 70ms; --from: #159a50; --to: #1cb660; }
+.glitch span:nth-child(2) { --beat: 140ms; --from: #1cb660; --to: #2ac864; }
+.glitch span:nth-child(3) { --beat: 210ms; --from: #26bf5a; --to: #74cb48; }
+.glitch span:nth-child(4) { --beat: 280ms; --from: #62bf41; --to: #adcf39; }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .glitch { background: linear-gradient(120deg, #1aab57 0%, #2ecc71 46%, #a9cf4b 80%, #f5c842 100%); background-size: 155% 120%; background-position: 32% 50%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+  .glitch span {
+    background: linear-gradient(125deg, var(--from), var(--to));
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+}
+@keyframes rally-letter {
+  0% { opacity: 0; transform: translateY(.24em) scale(.86,1.08) rotate(-5deg); }
+  46% { opacity: 1; transform: translateY(-.08em) scale(1.02,1.04); }
+  70% { transform: scale(1.04,.94); }
+  86% { transform: translateY(-.018em); }
+  100% { transform: none; }
+}
+@media (forced-colors: active) {
+  .glitch span { -webkit-text-fill-color: currentColor; }
 }
 .hero-sub { color: var(--green-dark); font-family: var(--display-font); font-size: clamp(.76rem, 1.75vw, 1.03rem); font-weight: 600; line-height: 1.55; letter-spacing: .12em; margin: 2px auto 22px; text-wrap: balance; }
 .hero-desc { font-size: clamp(.88rem, 1.55vw, 1rem); color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.95; overflow-wrap: anywhere; }
@@ -271,15 +313,12 @@ body.drawer-open { overflow: hidden; }
 .hero.is-inview .scroll-thumb { animation: scroll-cue 1.7s ease-in-out 3; }
 @keyframes scroll-cue { 0%, 100% { transform: translateY(0); } 70% { transform: translateY(8px); } }
 @keyframes hero-enter { from { opacity: .25; transform: translateY(15px); } to { opacity: 1; transform: none; } }
-.hero-tag, .glitch-wrap, .hero-sub, .hero-desc, .hero-badges, .hero-actions, .hero-scroll { animation: hero-enter .64s var(--intro-delay) var(--ease) backwards; }
-.glitch-wrap { animation-delay: calc(var(--intro-delay) + 75ms); }
+.hero-tag, .hero-sub, .hero-desc, .hero-actions, .hero-scroll { animation: hero-enter .64s var(--intro-delay) var(--ease) backwards; }
 .hero-sub { animation-delay: calc(var(--intro-delay) + 140ms); }
 .hero-desc { animation-delay: calc(var(--intro-delay) + 200ms); }
-.hero-badges { animation-delay: calc(var(--intro-delay) + 280ms); }
 .hero-actions { animation-delay: calc(var(--intro-delay) + 340ms); }
 .hero-scroll { animation-delay: calc(var(--intro-delay) + 420ms); }
-.hero.is-inview .glitch { animation: logo-shader 7s ease-in-out 2 alternate; }
-@keyframes logo-shader { 0% { background-position: 15% 50%; } 100% { background-position: 85% 50%; } }
+.glitch { white-space: nowrap; }
 
 /* About and numbers */
 .about-card { padding: clamp(22px, 3vw, 34px); overflow: hidden; }
@@ -324,7 +363,7 @@ body.drawer-open { overflow: hidden; }
 .stat-en { color: #f3fff6; font-size: clamp(.65rem, 1vw, .7rem); font-weight: 700; letter-spacing: .055em; line-height: 1.45; margin: 4px 0 15px; text-wrap: balance; }
 .stats-mini-bar { width: min(70%,108px); height: 4px; flex: none; margin: auto auto 0; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; }
 .stats-mini-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#c8f2a5,var(--lime)); transform-origin: left; transform: scaleX(var(--fill,1)); }
-.stat-card.counting .stats-mini-fill { animation: stats-fill .9s var(--ease) both; }
+.stat-card.counting .stats-mini-fill { animation: stats-fill .85s cubic-bezier(.33,1,.68,1) both; }
 @keyframes stats-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--fill,1)); } }
 
 /* Activity and map */
@@ -578,7 +617,6 @@ body.drawer-open { overflow: hidden; }
   .ig-preview-head h3 { font-size: 1rem; }
   .ig-preview-kicker { font-size: .65rem; }
   .ig-live-badge { padding: 5px 7px; font-size: .65rem; gap: 5px; }
-  .fab { min-height: 44px; padding: 8px 15px; font-size: .82rem; }
 }
 @media (max-width: 360px) {
   .voices-controls { gap: 2px; }
@@ -593,11 +631,82 @@ body.drawer-open { overflow: hidden; }
 @media (max-height: 500px) and (orientation: landscape) {
   .hero { min-height: 0; padding-top: 34px; padding-bottom: 25px; }
 }
+/* Follow the order in which each group is read. */
+@keyframes lift-in {
+  from { opacity: .18; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stamp {
+  from { opacity: .3; transform: rotate(-12deg) scale(.76); }
+  65% { transform: rotate(3deg) scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reply {
+  from { opacity: .15; transform: translateY(8px) scale(.93); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menu-item {
+  from { opacity: .25; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+.drawer[open] .drawer-links li { animation: menu-item .36s calc(80ms + var(--order,0) * 30ms) var(--ease) backwards; }
+.nav-links a::after { transform: scaleX(0); transition: transform .28s var(--ease); }
+.nav-links a:is(:hover, :focus-visible, [aria-current="location"])::after { transform: scaleX(1); }
+.hero-badges .badge { animation: lift-in .46s calc(var(--intro-delay) + 340ms + var(--order,0) * 52ms) var(--ease) backwards; }
+.hero-desc strong { background: linear-gradient(#dbf59599,#dbf59599) left 93% / 100% .38em no-repeat; }
+.hero-desc p:last-child strong { background: none; }
+.hero-line-btn { position: relative; overflow: hidden; }
+.hero-line-btn::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%);
+  transform: translateX(-110%);
+  animation: glint 1s calc(var(--intro-delay) + .95s) ease;
+}
+@keyframes glint { to { transform: translateX(110%); } }
+.sec-lead.is-revealed { animation-delay: 85ms; }
+.card-hover.is-revealed, .stat-card.is-revealed { animation-name: lift-in; }
+.is-revealed :is(.act-icon, .feat-icon, .about-num) {
+  animation: stamp .55s calc(100ms + var(--delay,0ms)) var(--ease) backwards;
+}
+.faq-pair.is-revealed, .cta-content.is-revealed { animation: none; }
+.faq-pair.is-revealed .faq-row { transform-origin: top left; animation: reply .44s .16s var(--ease) backwards; }
+.faq-pair.is-revealed .q-row { transform-origin: top right; animation-delay: 0s; }
+.cta-content.is-revealed > * { animation: section-enter .6s calc(var(--order,0) * 85ms) var(--ease) backwards; }
+
+/* Scale around the centre so slide offsets and snap points stay stable. */
+.voices-scroll.is-enhanced .voice-card {
+  transition: transform .44s var(--ease), border-color .35s, box-shadow .35s;
+}
+.voices-scroll.is-enhanced .voice-card:not(.is-current) { transform: scale(.958); }
+.voice-card.is-current { border-color: #90ce9d; box-shadow: 0 8px 24px #12562c14; }
+.voice-q { transition: color .32s, transform .42s var(--ease); transform-origin: left bottom; }
+.is-current .voice-q { color: #45a569; transform: translateY(-2px) scale(1.08); }
+.fj-cc { transition: border-color .32s, background-color .32s, box-shadow .32s; }
+.fj-cc.is-current { background: #fafff3; border-color: #97c983; box-shadow: 0 5px 20px #23633d12; }
+.fj-event { position: relative; }
+.fj-event::before {
+  content: ""; position: absolute; inset: 0 auto 0 -3px; width: 3px; border-radius: 3px;
+  background: linear-gradient(var(--green), #aacc40);
+  transform: scaleY(0); transform-origin: top; transition: transform .4s var(--ease);
+}
+.fj-cc.is-current .fj-event::before { transform: scaleY(1); }
+@media (max-width: 750px) {
+  .hero-badges { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 286px; }
+  .hero-badges .badge { padding-inline: 4px; }
+  .fab { width: 46px; height: 46px; padding: 0; gap: 0; font-size: 0; }
+  .fab .icon { width: 22px; height: 22px; }
+  .rally { opacity: .55; }
+}
+@media (max-width: 560px) {
+  .card-hover.is-revealed { --delay: 0ms; }
+  .stat-card:nth-child(odd) { --delay: 0ms; }
+  .stat-card:nth-child(even) { --delay: 70ms; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .card-hover:hover, .ig-profile-card:hover, .btn:hover { transform: none; }
-  #heroCanvas, .site-loader { display: none !important; }
+  .card-hover:hover, .ig-profile-card:hover, .btn:hover, .btn:active, .icon-btn:active, .fab.visible:active { transform: none; }
+  .rally, .site-loader { display: none !important; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   </style>
@@ -678,22 +787,24 @@ body.drawer-open { overflow: hidden; }
 
   <main id="main" tabindex="-1">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <svg class="court-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="120" y="100" width="1160" height="700" rx="1"/>
-      <path d="M700 100V800M120 450H1280M120 240H1280M120 660H1280M310 240V660M1090 240V660"/>
-      <circle cx="700" cy="450" r="50"/>
+    <svg class="court-svg" viewBox="0 0 1400 900" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path pathLength="1" d="M700 100H120V800H1280V100H700"/>
+      <path pathLength="1" d="M120 188H1280M1280 712H120M380 188V712M1020 712V188M380 450H1020M700 76V824"/>
+    </svg>
+    <svg class="rally" viewBox="0 0 1400 900" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke-width="3">
+      <path pathLength="1" d="M-20 510Q140 30 332 220Q410 50 600 -25" stroke="#26ad56"/>
+      <path pathLength="1" d="M1420 325Q1260 870 1075 680Q990 865 790 925" stroke="#a6c82b"/>
     </svg>
     <div class="hero-orb" aria-hidden="true"></div><div class="hero-orb hero-orb--yellow" aria-hidden="true"></div>
     <div class="hero-dots" aria-hidden="true"></div>
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="hero-content">
       <p class="hero-tag">國學院大學 公認テニスサークル</p>
       <br aria-hidden="true">
-      <div class="glitch-wrap"><h1 class="glitch" id="hero-title">FIJI</h1></div>
+      <div class="glitch-wrap"><h1 class="glitch" id="hero-title" aria-label="FIJI"><span aria-hidden="true">F</span><span aria-hidden="true">I</span><span aria-hidden="true">J</span><span aria-hidden="true">I</span></h1></div>
       <p class="hero-sub">TENNIS CIRCLE / KOKUGAKUIN UNIVERSITY</p>
       <div class="hero-desc">
         <p>FIJIは國學院大學で唯一、<strong>硬式と軟式の両方</strong>を楽しむことができる公認テニスサークルです！</p>
-        <p>テニス初心者から経験者まで<strong>約130名</strong>が在籍しみんなで「楽しく」活動しています！</p>
+        <p>テニス初心者から経験者まで<strong>約130名</strong>が在籍し、みんなで楽しく活動しています！</p>
         <p>BBQやスノボ旅行など毎月のイベントも全力で楽しめるのが「FIJI」の特徴です。</p>
         <p><strong>私たちと一緒に大学生活の最高の思い出を作りませんか？</strong></p>
       </div>
@@ -1118,6 +1229,12 @@ body.drawer-open { overflow: hidden; }
   const scrollBehavior = () => motion.matches ? 'auto' : 'smooth';
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
+  $$('.drawer-links, .hero-badges, .cta-content').forEach(group => {
+    Array.from(group.children).forEach((item, index) => {
+      item.style.setProperty('--order', index);
+    });
+  });
+
   /* Mobile menu: native dialog keeps the background out of the keyboard focus order. */
   const loader = $('#loader');
   loader.addEventListener('animationend', event => {
@@ -1199,6 +1316,8 @@ body.drawer-open { overflow: hidden; }
 
   function highlightMonth(index) {
     if (index === currentMonth || !monthLinks[index]) return;
+    monthRows[currentMonth]?.classList.remove('is-current');
+    monthRows[index]?.classList.add('is-current');
     currentMonth = index;
     monthLinks.forEach((link, i) => {
       if (i === index) link.setAttribute('aria-current', 'location');
@@ -1261,7 +1380,11 @@ body.drawer-open { overflow: hidden; }
   if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
   window.addEventListener('scroll', requestPageUpdate, {passive: true});
   window.addEventListener('resize', measureHeader, {passive: true});
-  listenMedia(mobile, () => { currentMonth = -1; requestPageUpdate(); });
+  listenMedia(mobile, () => {
+    monthRows[currentMonth]?.classList.remove('is-current');
+    currentMonth = -1;
+    requestPageUpdate();
+  });
   window.addEventListener('hashchange', requestPageUpdate);
   window.addEventListener('pageshow', measureHeader);
   window.addEventListener('load', measureHeader, {once: true});
@@ -1275,7 +1398,7 @@ body.drawer-open { overflow: hidden; }
         if (!motion.matches) entry.target.classList.add('is-revealed');
         revealObserver.unobserve(entry.target);
       }
-    }, {rootMargin: '0px 0px 60px 0px', threshold: .01});
+    }, {rootMargin: '0px 0px 8px 0px', threshold: 0});
     $$('.reveal').forEach(el => revealObserver.observe(el));
 
     const countObserver = new IntersectionObserver(entries => {
@@ -1288,10 +1411,11 @@ body.drawer-open { overflow: hidden; }
         const start = performance.now();
         card.classList.add('counting');
         function count(now) {
-          const t = motion.matches ? 1 : Math.min(1, (now - start) / 850);
+          const t = motion.matches ? 1 : clamp((now - start) / 850, 0, 1);
           const eased = 1 - Math.pow(1 - t, 3);
           counters.forEach(({target, value}) => {
-            value.textContent = String(Math.round(target * eased));
+            const amount = String(Math.round(target * eased));
+            if (value.textContent !== amount) value.textContent = amount;
           });
           if (t < 1) requestAnimationFrame(count);
           else card.classList.remove('counting');
@@ -1339,6 +1463,7 @@ body.drawer-open { overflow: hidden; }
     }
     function setCurrent(index) {
       logical = modulo(index);
+      cards.forEach(card => card.classList.toggle('is-current', Number(card.dataset.index) === logical));
       dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === logical)));
       const message = String(logical + 1).padStart(2, '0') + ' / ' + totalText;
       if (status.textContent !== message) status.textContent = message;
@@ -1458,82 +1583,21 @@ body.drawer-open { overflow: hidden; }
     window.addEventListener('resize', recenter, {passive: true});
   })();
 
-  /* Low-cost canvas decoration, suspended while off screen or in a background tab. */
-  (() => {
-    const hero = $('.hero');
-    const canvas = $('#heroCanvas');
-    let ctx = null;
-    try { ctx = canvas.getContext('2d'); } catch (_) { /* Decorative only. */ }
-    let width = 0, height = 0, dpr = 1;
-    let frame = 0, last = 0;
-    let visible = false;
-    const particles = Array.from({length: 30}, (_, i) => ({
-      x: Math.random(), y: Math.random(),
-      vx: (Math.random() - .5) * .020,
-      vy: (Math.random() - .5) * .027,
-      r: 1.15 + Math.random() * 1.65,
-      color: i % 6 === 0 ? 'rgba(208,164,34,.25)' : 'rgba(35,156,86,.30)'
-    }));
-    function resizeCanvas() {
-      if (!ctx) return;
-      const r = hero.getBoundingClientRect();
-      width = r.width;
-      height = r.height;
-      dpr = Math.min(1.75, window.devicePixelRatio || 1);
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function running() { return visible && !motion.matches && !document.hidden; }
-    function draw(now) {
-      frame = 0;
-      if (!ctx || !running()) { last = 0; return; }
-      // 30 fps is enough for this subtle background.
-      const elapsed = last ? now - last : 34;
-      if (elapsed >= 32) {
-        const dt = Math.min(elapsed / 1000, .08);
-        last = now;
-        ctx.clearRect(0, 0, width, height);
-        const count = width < 640 ? 15 : particles.length;
-        for (let i = 0; i < count; i++) {
-          const p = particles[i];
-          p.x = (p.x + p.vx * dt + 1) % 1;
-          p.y = (p.y + p.vy * dt + 1) % 1;
-          ctx.beginPath();
-          ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
-      }
-      frame = requestAnimationFrame(draw);
-    }
-    function sync() {
-      const active = running();
-      hero.classList.toggle('is-inview', active);
-      if (active && ctx && !frame) { last = 0; frame = requestAnimationFrame(draw); }
-      if (!active) {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0; last = 0;
-      }
-    }
-    function checkVisible() {
-      const r = hero.getBoundingClientRect();
-      visible = r.bottom > headerHeight && r.top < window.innerHeight;
-      sync();
-    }
-    resizeCanvas();
-    if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(hero);
-    else window.addEventListener('resize', resizeCanvas, {passive: true});
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        sync();
-      }, {threshold: .01}).observe(hero);
-    } else window.addEventListener('scroll', checkVisible, {passive: true});
-    document.addEventListener('visibilitychange', sync);
-    listenMedia(motion, sync);
-    checkVisible();
-  })();
+  /* Pause decorative CSS motion when the court is out of view. */
+  const hero = $('.hero');
+  let courtVisible = true;
+  function syncCourt() {
+    hero.classList.toggle('is-inview', courtVisible && !document.hidden && !motion.matches);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      courtVisible = entry.isIntersecting;
+      syncCourt();
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', syncCourt);
+  listenMedia(motion, syncCourt);
+  syncCourt();
 
   /* Lazy Instagram preview, with a clear fallback on narrow screens or errors. */
   (() => {
